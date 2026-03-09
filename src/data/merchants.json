@@ -584,7 +584,7 @@
   "beauty": [
     {
       "id": "dm",
-      "patterns": ["DM BULGARIA", "DM DROGERIE", "DM", "ДМ"],
+      "patterns": ["DM BULGARIA", "DM DROGERIE"],
       "name": "DM Drogerie",
       "category": "Здраве"
     },
