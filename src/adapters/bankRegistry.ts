@@ -5,7 +5,6 @@
 
 import type { BankAdapter } from '../types/banking'
 import { dskAdapter } from './banks/dsk'
-import { obbAdapter } from './banks/obb'
 
 /**
  * Registry of all supported bank adapters
@@ -16,7 +15,6 @@ class BankAdapterRegistry {
   constructor() {
     // Register all available adapters
     this.register(dskAdapter)
-    this.register(obbAdapter)
   }
 
   /**
