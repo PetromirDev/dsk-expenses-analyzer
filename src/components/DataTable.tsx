@@ -7,6 +7,7 @@ import { useState } from 'react'
 export interface DataTableProps {
   data: (MonthlySpending | BusinessSpending)[]
   selectedView: 'overview' | 'business'
+  currency: 'BGN' | 'EUR'
   editingBusiness: string | null
   editValue: string
   onEditValueChange: (value: string) => void
@@ -25,6 +26,7 @@ export interface DataTableProps {
 export function DataTable({
   data,
   selectedView,
+  currency,
   editingBusiness,
   editValue,
   onEditValueChange,
@@ -137,7 +139,7 @@ export function DataTable({
                     )}
                     <td className="px-6 py-4 text-right">
                       <span className="font-semibold text-red-600">
-                        {formatCurrency(item.amount)}
+                        {formatCurrency(item.amount, currency)}
                       </span>
                     </td>
                     <td className="px-6 py-4 text-right text-gray-600">
@@ -186,7 +188,7 @@ export function DataTable({
                                   {formatDate(transaction.dateObj)}
                                 </span>
                                 <span className="font-medium text-gray-900">
-                                  {formatCurrency(transaction.amount)}
+                                  {formatCurrency(transaction.amount, currency)}
                                 </span>
                               </div>
                             ))}
@@ -297,7 +299,7 @@ export function DataTable({
                     {item.transactions.length} транзакции
                   </span>
                   <span className="font-semibold text-red-600 text-base break-all">
-                    {formatCurrency(item.amount)}
+                    {formatCurrency(item.amount, currency)}
                   </span>
                 </div>
 
@@ -315,7 +317,7 @@ export function DataTable({
                         >
                           <span className="text-gray-600">{formatDate(transaction.dateObj)}</span>
                           <span className="font-medium text-gray-900">
-                            {formatCurrency(transaction.amount)}
+                            {formatCurrency(transaction.amount, currency)}
                           </span>
                         </div>
                       ))}

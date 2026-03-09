@@ -4,9 +4,10 @@ import type { Subscription } from '../types'
 
 export interface SubscriptionsTabProps {
   subscriptions: Subscription[]
+  currency?: 'BGN' | 'EUR'
 }
 
-export function SubscriptionsTab({ subscriptions }: SubscriptionsTabProps) {
+export function SubscriptionsTab({ subscriptions, currency = 'BGN' }: SubscriptionsTabProps) {
   const activeSubscriptions = subscriptions.filter((s) => s.isActive)
   const inactiveSubscriptions = subscriptions.filter((s) => !s.isActive)
 
@@ -49,7 +50,11 @@ export function SubscriptionsTab({ subscriptions }: SubscriptionsTabProps) {
           </div>
           <div className="space-y-3 sm:space-y-4">
             {activeSubscriptions.map((subscription, index) => (
-              <SubscriptionCard key={`active-${index}`} subscription={subscription} />
+              <SubscriptionCard
+                key={`active-${index}`}
+                subscription={subscription}
+                currency={currency}
+              />
             ))}
           </div>
         </div>
@@ -66,7 +71,12 @@ export function SubscriptionsTab({ subscriptions }: SubscriptionsTabProps) {
           </div>
           <div className="space-y-3 sm:space-y-4">
             {inactiveSubscriptions.map((subscription, index) => (
-              <SubscriptionCard key={`inactive-${index}`} subscription={subscription} isInactive />
+              <SubscriptionCard
+                key={`inactive-${index}`}
+                subscription={subscription}
+                currency={currency}
+                isInactive
+              />
             ))}
           </div>
         </div>
@@ -78,9 +88,14 @@ export function SubscriptionsTab({ subscriptions }: SubscriptionsTabProps) {
 interface SubscriptionCardProps {
   subscription: Subscription
   isInactive?: boolean
+  currency?: 'BGN' | 'EUR'
 }
 
-function SubscriptionCard({ subscription, isInactive = false }: SubscriptionCardProps) {
+function SubscriptionCard({
+  subscription,
+  isInactive = false,
+  currency = 'BGN'
+}: SubscriptionCardProps) {
   const formatDate = (date: Date) => {
     return date.toLocaleDateString('bg-BG', { day: 'numeric', month: 'short', year: 'numeric' })
   }
@@ -115,10 +130,10 @@ function SubscriptionCard({ subscription, isInactive = false }: SubscriptionCard
 
         <div className="flex flex-row items-center sm:flex-col sm:items-start text-left sm:text-right flex-shrink-0">
           <div className="text-sm text-gray-500 sm:text-gray-600 mr-2 sm:mb-0.5 sm:mr-0">
-            {formatCurrency(averageAmount)} × {subscription.consecutiveMonths} =
+            {formatCurrency(averageAmount, currency)} × {subscription.consecutiveMonths} =
           </div>
           <div className="text-xl sm:text-2xl font-bold text-gray-900">
-            {formatCurrency(totalPaid)}
+            {formatCurrency(totalPaid, currency)}
           </div>
         </div>
       </div>
@@ -150,7 +165,9 @@ function SubscriptionCard({ subscription, isInactive = false }: SubscriptionCard
               className="flex flex-row justify-between items-center gap-1 sm:gap-2 text-sm"
             >
               <span className="text-gray-600">{formatDate(payment.date)}</span>
-              <span className="font-medium text-gray-900">{formatCurrency(payment.amount)}</span>
+              <span className="font-medium text-gray-900">
+                {formatCurrency(payment.amount, currency)}
+              </span>
             </div>
           ))}
         </div>

@@ -7,11 +7,13 @@ import type { AnalysisResult, Transaction } from '../types'
 export function useXMLData() {
   const [data, setData] = useState<AnalysisResult | null>(null)
   const [transactions, setTransactions] = useState<Transaction[]>([])
+  const [currency, setCurrency] = useState<'BGN' | 'EUR'>('BGN')
 
   const loadXML = async (xmlText: string) => {
     try {
       // Parse XML ONCE - this is the only slow operation
       const result = await analyzeXML(xmlText)
+      setCurrency(result.currency)
       setTransactions(result.transactions)
       setData(result)
       window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -29,7 +31,7 @@ export function useXMLData() {
   const reanalyzeData = async () => {
     if (transactions.length === 0) return
 
-    const result = recomputeAnalysis(transactions)
+    const result = recomputeAnalysis(transactions, currency)
     setData(result)
   }
 
@@ -45,13 +47,14 @@ export function useXMLData() {
     setTransactions(updatedTransactions)
 
     // Then recompute aggregations
-    const result = recomputeAnalysis(updatedTransactions)
+    const result = recomputeAnalysis(updatedTransactions, currency)
     setData(result)
   }
 
   const reset = () => {
     setData(null)
     setTransactions([])
+    setCurrency('BGN')
   }
 
   return {

@@ -21,6 +21,7 @@ import {
   getCustomMappings as getMerchantCustomMappings,
   merchantDatabase
 } from '../services/merchantMatcher'
+import { StandardTransaction } from '@/types/banking'
 
 // Re-export from services and utilities for backward compatibility
 export { merchantDatabase } from '../services/merchantMatcher'
@@ -141,6 +142,7 @@ export function getBusinessGroup(businessName: string) {
 
   if (
     lowercaseName.includes('pizza') ||
+    lowercaseName.includes('burger') ||
     lowercaseName.includes('restorant') ||
     lowercaseName.includes('restaurant') ||
     lowercaseName.includes('ресторант') ||
@@ -157,7 +159,12 @@ export function getBusinessGroup(businessName: string) {
     return 'Ресторанти'
   }
 
-  if (lowercaseName.includes('hotel')) {
+  if (
+    lowercaseName.includes('hotel') ||
+    lowercaseName.includes('хотел') ||
+    lowercaseName.includes('booking') ||
+    lowercaseName.includes('airport')
+  ) {
     return 'Почивки'
   }
 
@@ -210,6 +217,29 @@ export function importSettings(settingsData: SettingsData): boolean {
   }
 }
 
+// ==================== Euro Currency Detection ====================
+
+const EURO_TRANSITION_DATE = new Date(2026, 0, 1) // Jan 1, 2026, local midnight — matches parseDate()
+
+/**
+ * Determines the file's currency from transaction dates.
+ * Throws if transactions span both pre- and post-euro periods.
+ */
+function detectCurrency(transactions: StandardTransaction[]): 'BGN' | 'EUR' {
+  if (transactions.length === 0) return 'BGN'
+
+  const hasPreEuro = transactions.some((t) => t.dateObj < EURO_TRANSITION_DATE)
+  const hasPostEuro = transactions.some((t) => t.dateObj >= EURO_TRANSITION_DATE)
+
+  if (hasPreEuro && hasPostEuro) {
+    throw new Error(
+      'Файлът съдържа транзакции от двата периода — преди и след приемането на еврото (01.01.2026). Моля, изтеглете отделни файлове за всеки период.'
+    )
+  }
+
+  return hasPostEuro ? 'EUR' : 'BGN'
+}
+
 // ==================== Main Analysis Function ====================
 
 /**
@@ -232,6 +262,9 @@ export async function analyzeXML(xmlContent: string): Promise<AnalysisResult> {
   const standardTransactions = (await adapter.parseXML(xmlContent)).filter(
     (t) => t.reason !== 'ТРАНСФЕР МЕЖДУ СВОИ СМЕТКИ' && t.reason !== 'ПРЕВОД МЕЖДУ МОИ СМЕТКИ'
   )
+
+  // Detect currency — throws if the file spans both pre- and post-euro periods
+  const currency = detectCurrency(standardTransactions)
 
   // Calculate totals
   const { totalSpent, totalIncome, netBalance } = calculateTotals(standardTransactions)
@@ -264,6 +297,7 @@ export async function analyzeXML(xmlContent: string): Promise<AnalysisResult> {
     businessSpending,
     subscriptions,
     transactions,
-    monthlyChartData
+    monthlyChartData,
+    currency
   }
 }

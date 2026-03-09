@@ -21,6 +21,7 @@ interface MonthlyChartData {
 
 interface MonthlyChartProps {
   data: MonthlyChartData[]
+  currency?: 'BGN' | 'EUR'
 }
 
 const chartConfig = {
@@ -34,7 +35,9 @@ const chartConfig = {
   }
 } satisfies ChartConfig
 
-export function MonthlyChart({ data }: MonthlyChartProps) {
+export function MonthlyChart({ data, currency = 'BGN' }: MonthlyChartProps) {
+  const currencySymbol = currency === 'EUR' ? '€' : 'лв'
+
   // Format the data for the chart
   const chartData = data.map((item) => ({
     month: item.month,
@@ -115,7 +118,9 @@ export function MonthlyChart({ data }: MonthlyChartProps) {
                         {chartConfig[name as keyof typeof chartConfig]?.label || name}
                         <div className="ml-auto flex items-baseline gap-0.5 font-mono font-medium tabular-nums text-foreground">
                           {Number(value).toFixed(2)}
-                          <span className="font-normal text-muted-foreground">лв</span>
+                          <span className="font-normal text-muted-foreground">
+                            {currencySymbol}
+                          </span>
                         </div>
                       </>
                     )}
@@ -157,14 +162,18 @@ export function MonthlyChart({ data }: MonthlyChartProps) {
               <div className="h-3 w-3 rounded-full bg-[#22c55e] flex-shrink-0" />
               <span className="text-muted-foreground text-sm">
                 Общо приходи:{' '}
-                <span className="font-medium text-foreground">{totals.income.toFixed(2)} лв</span>
+                <span className="font-medium text-foreground">
+                  {totals.income.toFixed(2)} {currencySymbol}
+                </span>
               </span>
             </div>
             <div className="flex items-center gap-2">
               <div className="h-3 w-3 rounded-full bg-[#ef4444] flex-shrink-0" />
               <span className="text-muted-foreground text-sm">
                 Общо разходи:{' '}
-                <span className="font-medium text-foreground">{totals.expenses.toFixed(2)} лв</span>
+                <span className="font-medium text-foreground">
+                  {totals.expenses.toFixed(2)} {currencySymbol}
+                </span>
               </span>
             </div>
           </div>
@@ -175,7 +184,7 @@ export function MonthlyChart({ data }: MonthlyChartProps) {
               className={`font-semibold text-sm ${netBalance >= 0 ? 'text-green-600' : 'text-red-600'}`}
             >
               {netBalance >= 0 ? '+' : ''}
-              {netBalance.toFixed(2)} лв ({netBalance >= 0 ? '+' : ''}
+              {netBalance.toFixed(2)} {currencySymbol} ({netBalance >= 0 ? '+' : ''}
               {netBalancePercentage}%)
             </span>
           </div>

@@ -56,6 +56,7 @@ export interface AnalysisResult {
   transactions: Transaction[]
   monthlyChartData: MonthlyChartData[]
   unmappedBusinesses?: string[]
+  currency: 'BGN' | 'EUR'
 }
 
 export interface CustomMappings {

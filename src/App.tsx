@@ -38,7 +38,11 @@ function App() {
     async (text) => {
       const result = await loadXML(text)
       if (!result.success) {
-        toast.error('Грешка при четене на файла. Моля, уверете се, че файлът е валиден XML от ДСК.')
+        const message =
+          result.error instanceof Error
+            ? result.error.message
+            : 'Грешка при четене на файла. Моля, уверете се, че файлът е валиден XML от ДСК.'
+        toast.error(message)
       }
     },
     (error) => {
@@ -211,6 +215,7 @@ function App() {
                 allGroups={getAllGroups()}
                 onAddGroup={handleAddGroup}
                 filteredTotal={filteredTotal}
+                currency={data.currency}
               />
             )}
 
@@ -226,10 +231,11 @@ function App() {
             {/* Monthly Transactions Tab */}
             {activeTab === 'overview' && (
               <>
-                <MonthlyChart data={data.monthlyChartData} />
+                <MonthlyChart data={data.monthlyChartData} currency={data.currency} />
                 <DataTable
                   data={filteredData}
                   selectedView="overview"
+                  currency={data.currency}
                   editingBusiness={businessEditor.editingBusiness}
                   editValue={businessEditor.editValue}
                   onEditValueChange={businessEditor.setEditValue}
@@ -252,6 +258,7 @@ function App() {
               <DataTable
                 data={filteredData}
                 selectedView="business"
+                currency={data.currency}
                 editingBusiness={businessEditor.editingBusiness}
                 editValue={businessEditor.editValue}
                 onEditValueChange={businessEditor.setEditValue}
@@ -270,7 +277,7 @@ function App() {
 
             {/* Subscriptions Tab */}
             {activeTab === 'subscriptions' && (
-              <SubscriptionsTab subscriptions={data.subscriptions} />
+              <SubscriptionsTab subscriptions={data.subscriptions} currency={data.currency} />
             )}
 
             {/* Settings Tab */}

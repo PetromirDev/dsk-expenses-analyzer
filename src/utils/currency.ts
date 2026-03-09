@@ -31,8 +31,11 @@ export function parseAmount(amountStr: string): number {
 }
 
 /**
- * Format currency in Bulgarian format
+ * Format currency based on the active currency (BGN or EUR)
  */
-export function formatCurrency(amount: number): string {
+export function formatCurrency(amount: number, currency: 'BGN' | 'EUR' = 'BGN'): string {
+  if (currency === 'EUR') {
+    return `${amount.toFixed(2)} €`
+  }
   return `${amount.toFixed(2)} лв.`
 }

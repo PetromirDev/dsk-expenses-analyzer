@@ -22,7 +22,10 @@ import { getBusinessGroup } from '../utils/xmlParser'
  * - Group changes
  * - Any localStorage updates
  */
-export function recomputeAnalysis(transactions: Transaction[]): AnalysisResult {
+export function recomputeAnalysis(
+  transactions: Transaction[],
+  currency: 'BGN' | 'EUR' = 'BGN'
+): AnalysisResult {
   // Calculate totals (fast - just sum)
   const { totalSpent, totalIncome, netBalance } = calculateTotals(transactions)
 
@@ -49,7 +52,8 @@ export function recomputeAnalysis(transactions: Transaction[]): AnalysisResult {
     businessSpending,
     subscriptions,
     transactions,
-    monthlyChartData
+    monthlyChartData,
+    currency
   }
 }
 

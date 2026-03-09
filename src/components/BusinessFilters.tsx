@@ -13,6 +13,7 @@ interface BusinessFiltersProps {
   allGroups: string[]
   onAddGroup: () => void
   filteredTotal: number
+  currency?: 'BGN' | 'EUR'
 }
 
 export function BusinessFilters({
@@ -22,7 +23,8 @@ export function BusinessFilters({
   onGroupChange,
   allGroups,
   onAddGroup,
-  filteredTotal
+  filteredTotal,
+  currency = 'BGN'
 }: BusinessFiltersProps) {
   return (
     <div className="flex flex-col gap-4 bg-white rounded-lg shadow p-3 sm:p-4 mb-6">
@@ -78,7 +80,9 @@ export function BusinessFilters({
       {/* Display total for the selected filters */}
       <div className="text-right md:text-left text-gray-700 text-sm">
         <span className="font-medium">Общо:</span>{' '}
-        <span className="font-semibold">{filteredTotal.toFixed(2)} лв.</span>
+        <span className="font-semibold">
+          {filteredTotal.toFixed(2)} {currency === 'EUR' ? '€' : 'лв.'}
+        </span>
       </div>
     </div>
   )
