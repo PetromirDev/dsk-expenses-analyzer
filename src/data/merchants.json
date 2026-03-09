@@ -89,6 +89,12 @@
       "patterns": ["FANTASTICO", "ФАНТАСТИКО", "FANTASTIKO"],
       "name": "Fantastico",
       "category": "Храна"
+    },
+    {
+      "id": "citymarket",
+      "patterns": ["CITYMARKET", "CITY MARKET", "СИТИ МАРКЕТ"],
+      "name": "Citymarket",
+      "category": "Храна"
     }
   ],
   "tech": [
@@ -170,6 +176,12 @@
       "id": "itx",
       "patterns": ["ITX", "АЙ ТИ ЕКС", "MOHITO"],
       "name": "ITX Bulgaria (Zara, Pull&Bear, Stradivarius, Bershka, Mango)",
+      "category": "Облекло"
+    },
+    {
+      "id": "primark",
+      "patterns": ["PRIMARK", "ПРИМАРК"],
+      "name": "Primark",
       "category": "Облекло"
     }
   ],
@@ -259,6 +271,18 @@
       "patterns": ["KRUIZ", "КРУИЗ"],
       "name": "Kruiz",
       "category": "Транспорт"
+    },
+    {
+      "id": "autotest",
+      "patterns": ["AUTOTEST GRUP", "AUTOTEST", "АВТОТЕСТ ГРУП", "АВТОТЕСТ"],
+      "name": "ГТП (Autotest Grup)",
+      "category": "Транспорт"
+    },
+    {
+      "id": "saksa",
+      "patterns": ["SAKSA OOD", "SAKSA", "САКСА"],
+      "name": "Бензиностанции (SAKSA OOD)",
+      "category": "Транспорт"
     }
   ],
   "restaurants": [
@@ -308,6 +332,12 @@
       "id": "gogrill",
       "patterns": ["GOGRILL", "GO GRILL", "ГО ГРИЛ"],
       "name": "Go Grill",
+      "category": "Ресторанти"
+    },
+    {
+      "id": "wolt",
+      "patterns": ["WOLT", "УОЛТ"],
+      "name": "Wolt",
       "category": "Ресторанти"
     }
   ],
@@ -579,6 +609,12 @@
       "patterns": ["PARADISE CENTER", "PARADISE", "ПАРАДАЙС"],
       "name": "Paradise Center",
       "category": "Развлечения"
+    },
+    {
+      "id": "cineland",
+      "patterns": ["CINELAND", "СИНЕЛЕНД"],
+      "name": "Cineland",
+      "category": "Развлечения"
     }
   ],
   "beauty": [
@@ -590,7 +626,7 @@
     },
     {
       "id": "lilly",
-      "patterns": ["LILLY", "ЛИЛИ"],
+      "patterns": ["LILLY", "ЛИЛИ", "LILI"],
       "name": "Lilly",
       "category": "Здраве"
     },
@@ -632,6 +668,18 @@
       "id": "revolut",
       "patterns": ["REVOLUT"],
       "name": "Revolut",
+      "category": "Други"
+    },
+    {
+      "id": "facebook-ads",
+      "patterns": ["FB ME ADS", "FACEBOOK ADS", "META ADS", "FB ADS"],
+      "name": "Facebook Ads",
+      "category": "Други"
+    },
+    {
+      "id": "tiktok-ads",
+      "patterns": ["TIKTOK COM EN TIKTOK PROMOTE", "TIKTOK PROMOTE", "TIKTOK ADS"],
+      "name": "TikTok Ads",
       "category": "Други"
     }
   ],
@@ -682,6 +730,13 @@
       "id": "apple",
       "patterns": ["APPLE", "APPLE.COM", "ICLOUD"],
       "name": "Apple",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "buymeacoffee",
+      "patterns": ["BUYMEACOFFEE", "BUY ME A COFFEE"],
+      "name": "Buy Me a Coffee",
       "category": "Абонаменти",
       "canBeSubscription": true
     }
