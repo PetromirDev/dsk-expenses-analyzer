@@ -95,6 +95,12 @@
       "patterns": ["CITYMARKET", "CITY MARKET", "СИТИ МАРКЕТ"],
       "name": "Citymarket",
       "category": "Храна"
+    },
+    {
+      "id": "tesco",
+      "patterns": ["TESCO", "ТЕСКО"],
+      "name": "Tesco",
+      "category": "Храна"
     }
   ],
   "tech": [
@@ -126,6 +132,12 @@
       "id": "ardes",
       "patterns": ["ARDES", "АРДЕС"],
       "name": "Ardes",
+      "category": "Техника"
+    },
+    {
+      "id": "cloudflare",
+      "patterns": ["CLOUDFLARE", "CLOUD FLARE"],
+      "name": "Cloudflare",
       "category": "Техника"
     }
   ],
@@ -182,6 +194,18 @@
       "id": "primark",
       "patterns": ["PRIMARK", "ПРИМАРК"],
       "name": "Primark",
+      "category": "Облекло"
+    },
+    {
+      "id": "sinsay",
+      "patterns": ["SINSAY", "СИНСЕЙ"],
+      "name": "Sinsay",
+      "category": "Облекло"
+    },
+    {
+      "id": "humanik",
+      "patterns": ["HUMANIK", "ХУМАНИК"],
+      "name": "Humanik",
       "category": "Облекло"
     }
   ],
@@ -306,7 +330,7 @@
     },
     {
       "id": "happybar",
-      "patterns": ["HAPPY BAR", "HAPPYBAR", "ХЕПИ БАР"],
+      "patterns": ["HAPPY BAR", "HAPPYBAR", "ХЕПИ БАР", "HAPPY"],
       "name": "Happy Bar & Grill",
       "category": "Ресторанти"
     },
@@ -338,6 +362,12 @@
       "id": "wolt",
       "patterns": ["WOLT", "УОЛТ"],
       "name": "Wolt",
+      "category": "Ресторанти"
+    },
+    {
+      "id": "bms",
+      "patterns": ["BMS", "БМС"],
+      "name": "Bms",
       "category": "Ресторанти"
     }
   ],
@@ -519,6 +549,12 @@
       "name": "Wizz Air",
       "category": "Почивки",
       "canBeSubscription": true
+    },
+    {
+      "id": "airalo",
+      "patterns": ["AIRALO", "АИРАЛО"],
+      "name": "Airalo",
+      "category": "Почивки"
     }
   ],
   "transport": [
@@ -576,6 +612,12 @@
       "id": "baumax",
       "patterns": ["BAUMAX", "БАУМАКС"],
       "name": "Baumax",
+      "category": "Жилище"
+    },
+    {
+      "id": "bultex",
+      "patterns": ["BULTEX", "БУЛЕКС"],
+      "name": "Bultex",
       "category": "Жилище"
     }
   ],
@@ -640,6 +682,12 @@
       "id": "sephora",
       "patterns": ["SEPHORA", "СЕФОРА"],
       "name": "Sephora",
+      "category": "Здраве"
+    },
+    {
+      "id": "notino",
+      "patterns": ["NOTINO", "НОТИНО"],
+      "name": "Notino",
       "category": "Здраве"
     }
   ],
@@ -743,6 +791,13 @@
       "id": "buymeacoffee",
       "patterns": ["BUYMEACOFFEE", "BUY ME A COFFEE"],
       "name": "Buy Me a Coffee",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "anomaly",
+      "patterns": ["ANOMALY", "АНОМАЛИ"],
+      "name": "Anomaly",
       "category": "Абонаменти",
       "canBeSubscription": true
     }
