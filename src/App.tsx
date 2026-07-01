@@ -5,6 +5,7 @@ import { useXMLData } from './hooks/useXMLData'
 import { useBusinessEditor } from './hooks/useBusinessEditor'
 import { useGroupEditor } from './hooks/useGroupEditor'
 import { useSettings } from './hooks/useSettings'
+import { applyCountryFilter, countryBreakdown } from './helpers/countryHelpers'
 import { createFileInputHandler, fetchDemoFile } from './helpers/fileHelpers'
 import { filterData } from './helpers/dataHelpers'
 import { Header } from './components/Header'
@@ -14,10 +15,12 @@ import { DataTable } from './components/DataTable'
 import { SettingsPanel } from './components/SettingsPanel'
 import { SubscriptionsTab } from './components/SubscriptionsTab'
 import { MonthlyChart } from './components/MonthlyChart'
+import { GroupPieChart } from './components/GroupPieChart'
 import { BusinessFilters } from './components/BusinessFilters'
 import { AddGroupModal } from './components/AddGroupModal'
 import { Footer } from './components/Footer'
 import { ChevronLeft } from 'lucide-react'
+import type { BusinessSpending } from './types'
 
 function App() {
   const [activeTab, setActiveTab] = useState<
@@ -25,6 +28,7 @@ function App() {
   >('overview')
   const [searchTerm, setSearchTerm] = useState<string>('')
   const [filterGroup, setFilterGroup] = useState<string>('')
+  const [filterCountry, setFilterCountry] = useState<string>('')
   const [showAddGroupModal, setShowAddGroupModal] = useState(false)
 
   // Custom hooks
@@ -78,6 +82,22 @@ function App() {
     event.target.value = ''
   }
 
+  // Business tab filter pipeline: search → country → group.
+  // - businessSearchData: search only — feeds the country stat cards, so they
+  //   never collapse when a country is selected.
+  // - businessCountryData: search + country — feeds the pie chart, and is the
+  //   base the group filter narrows for the table.
+  const businessSearchData = data
+    ? (filterData(data.businessSpending, searchTerm, 'business') as BusinessSpending[])
+    : []
+
+  const businessCountryData = applyCountryFilter(businessSearchData, filterCountry)
+
+  // Country options for the filter dropdown, with per-country totals.
+  // Derived from the search-filtered data (country-independent) so the list
+  // doesn't collapse to a single entry once a country is selected.
+  const countryOptions = countryBreakdown(businessSearchData)
+
   // Get filtered data
   const getFilteredData = () => {
     if (!data) return []
@@ -85,15 +105,12 @@ function App() {
     if (activeTab === 'overview') {
       return filterData(data.monthlySpending, searchTerm, 'overview')
     } else {
-      // Filter by search term
-      let filtered = filterData(data.businessSpending, searchTerm, 'business')
-
-      // Filter by group if selected
-      if (filterGroup && Array.isArray(filtered) && filtered.length > 0 && 'group' in filtered[0]) {
-        filtered = filtered.filter((item: any) => item.group === filterGroup)
+      // Apply group filter on top of the search + country filtered data
+      if (filterGroup) {
+        return businessCountryData.filter((item) => item.group === filterGroup)
       }
 
-      return filtered
+      return businessCountryData
     }
   }
 
@@ -145,6 +162,7 @@ function App() {
                       setActiveTab('overview')
                       setSearchTerm('')
                       setFilterGroup('')
+                      setFilterCountry('')
                     }}
                     className={`px-2 sm:px-6 py-2 sm:py-2.5 rounded-md font-medium transition-all text-xs sm:text-sm whitespace-nowrap ${
                       activeTab === 'overview'
@@ -159,6 +177,7 @@ function App() {
                       setActiveTab('business')
                       setSearchTerm('')
                       setFilterGroup('')
+                      setFilterCountry('')
                     }}
                     className={`px-2 sm:px-6 py-2 sm:py-2.5 rounded-md font-medium transition-all text-xs sm:text-sm whitespace-nowrap ${
                       activeTab === 'business'
@@ -173,6 +192,7 @@ function App() {
                       setActiveTab('subscriptions')
                       setSearchTerm('')
                       setFilterGroup('')
+                      setFilterCountry('')
                     }}
                     className={`relative px-2 sm:px-6 py-2 sm:py-2.5 rounded-md font-medium transition-all text-xs sm:text-sm whitespace-nowrap ${
                       activeTab === 'subscriptions'
@@ -192,6 +212,7 @@ function App() {
                       setActiveTab('settings')
                       setSearchTerm('')
                       setFilterGroup('')
+                      setFilterCountry('')
                     }}
                     className={`px-2 sm:px-6 py-2 sm:py-2.5 rounded-md font-medium transition-all text-xs sm:text-sm whitespace-nowrap ${
                       activeTab === 'settings'
@@ -216,6 +237,9 @@ function App() {
                 onAddGroup={handleAddGroup}
                 filteredTotal={filteredTotal}
                 currency={data.currency}
+                countryOptions={countryOptions}
+                selectedCountry={filterCountry}
+                onCountryChange={setFilterCountry}
               />
             )}
 
@@ -255,24 +279,32 @@ function App() {
 
             {/* Business Transactions Tab */}
             {activeTab === 'business' && (
-              <DataTable
-                data={filteredData}
-                selectedView="business"
-                currency={data.currency}
-                editingBusiness={businessEditor.editingBusiness}
-                editValue={businessEditor.editValue}
-                onEditValueChange={businessEditor.setEditValue}
-                onSaveEdit={() => businessEditor.saveEdit(data.businessSpending)}
-                onCancelEdit={businessEditor.cancelEdit}
-                onStartEdit={businessEditor.startEdit}
-                editingGroup={groupEditor.editingGroup}
-                selectedGroup={groupEditor.selectedGroup}
-                onGroupChange={groupEditor.setSelectedGroup}
-                onSaveGroup={groupEditor.saveGroup}
-                onCancelGroupEdit={groupEditor.cancelGroupEdit}
-                onStartGroupEdit={groupEditor.startGroupEdit}
-                allGroups={getAllGroups()}
-              />
+              <>
+                <GroupPieChart
+                  data={businessCountryData}
+                  currency={data.currency}
+                  selectedGroup={filterGroup}
+                  onSelectGroup={setFilterGroup}
+                />
+                <DataTable
+                  data={filteredData}
+                  selectedView="business"
+                  currency={data.currency}
+                  editingBusiness={businessEditor.editingBusiness}
+                  editValue={businessEditor.editValue}
+                  onEditValueChange={businessEditor.setEditValue}
+                  onSaveEdit={() => businessEditor.saveEdit(data.businessSpending)}
+                  onCancelEdit={businessEditor.cancelEdit}
+                  onStartEdit={businessEditor.startEdit}
+                  editingGroup={groupEditor.editingGroup}
+                  selectedGroup={groupEditor.selectedGroup}
+                  onGroupChange={groupEditor.setSelectedGroup}
+                  onSaveGroup={groupEditor.saveGroup}
+                  onCancelGroupEdit={groupEditor.cancelGroupEdit}
+                  onStartGroupEdit={groupEditor.startGroupEdit}
+                  allGroups={getAllGroups()}
+                />
+              </>
             )}
 
             {/* Subscriptions Tab */}

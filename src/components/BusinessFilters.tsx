@@ -4,6 +4,8 @@
  */
 
 import { Search, Filter, Plus } from 'lucide-react'
+import { CountryDropdown } from './CountryDropdown'
+import type { CountryBreakdown } from '../helpers/countryHelpers'
 
 interface BusinessFiltersProps {
   searchTerm: string
@@ -14,6 +16,9 @@ interface BusinessFiltersProps {
   onAddGroup: () => void
   filteredTotal: number
   currency?: 'BGN' | 'EUR'
+  countryOptions: CountryBreakdown[]
+  selectedCountry: string
+  onCountryChange: (code: string) => void
 }
 
 export function BusinessFilters({
@@ -24,7 +29,10 @@ export function BusinessFilters({
   allGroups,
   onAddGroup,
   filteredTotal,
-  currency = 'BGN'
+  currency = 'BGN',
+  countryOptions,
+  selectedCountry,
+  onCountryChange
 }: BusinessFiltersProps) {
   return (
     <div className="flex flex-col gap-4 bg-white rounded-lg shadow p-3 sm:p-4 mb-6">
@@ -43,6 +51,14 @@ export function BusinessFilters({
             className="w-full pl-9 pr-4 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none"
           />
         </div>
+
+        {/* Country Filter */}
+        <CountryDropdown
+          options={countryOptions}
+          value={selectedCountry}
+          onChange={onCountryChange}
+          currency={currency}
+        />
 
         {/* Group Filter and Add Button Container */}
         <div className="flex gap-3 flex-col sm:flex-row">

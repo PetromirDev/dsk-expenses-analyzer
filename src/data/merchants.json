@@ -655,6 +655,12 @@
       "patterns": ["EPAY", "ЕПЕЙ"],
       "name": "ePay",
       "category": "Битови"
+    },
+    {
+      "id": "nap",
+      "patterns": ["TD NAP", "NAP", "НАП"],
+      "name": "Бирника (НАП)",
+      "category": "Данъци и такси"
     }
   ],
   "banking": [
