@@ -19,20 +19,14 @@
       "category": "Храна"
     },
     {
-      "id": "fantastico",
-      "patterns": ["FANTASTICO", "ФАНТАСТИКО"],
-      "name": "Fantastico",
-      "category": "Храна"
-    },
-    {
       "id": "t-market",
-      "patterns": ["T MARKET", "T-MARKET", "TMARKET", "Т МАРКЕТ", "Т-МАРКЕТ"],
+      "patterns": ["T MARKET", "TMARKET", "Т МАРКЕТ"],
       "name": "T Market",
       "category": "Храна"
     },
     {
       "id": "metro",
-      "patterns": ["METRO CASH", "METRO", "МЕТРО"],
+      "patterns": ["METRO CASH", "METRO KESH", "МЕТРО КЕШ"],
       "name": "Metro Cash & Carry",
       "category": "Храна"
     },
@@ -95,12 +89,6 @@
       "patterns": ["CITYMARKET", "CITY MARKET", "СИТИ МАРКЕТ"],
       "name": "Citymarket",
       "category": "Храна"
-    },
-    {
-      "id": "tesco",
-      "patterns": ["TESCO", "ТЕСКО"],
-      "name": "Tesco",
-      "category": "Храна"
     }
   ],
   "tech": [
@@ -124,7 +112,7 @@
     },
     {
       "id": "zora",
-      "patterns": ["ZORA", "ЗОРА"],
+      "patterns": ["ZORA COMPUTERS", "ZORA BG", "ЗОРА КОМПЮТРИ"],
       "name": "Zora",
       "category": "Техника"
     },
@@ -139,18 +127,60 @@
       "patterns": ["CLOUDFLARE", "CLOUD FLARE"],
       "name": "Cloudflare",
       "category": "Техника"
+    },
+    {
+      "id": "plesio",
+      "patterns": ["PLESIO", "ПЛЕЗИО"],
+      "name": "Plesio",
+      "category": "Техника"
+    },
+    {
+      "id": "laptop-bg",
+      "patterns": ["LAPTOP BG"],
+      "name": "Laptop.bg",
+      "category": "Техника"
+    },
+    {
+      "id": "desktop-bg",
+      "patterns": ["DESKTOP BG"],
+      "name": "Desktop.bg",
+      "category": "Техника"
+    },
+    {
+      "id": "smartphone-bg",
+      "patterns": ["SMARTPHONE BG"],
+      "name": "Smartphone.bg",
+      "category": "Техника"
+    },
+    {
+      "id": "pic-bg",
+      "patterns": ["PIC BG"],
+      "name": "Pic.bg",
+      "category": "Техника"
+    },
+    {
+      "id": "mediamarkt",
+      "patterns": ["MEDIAMARKT", "MEDIA MARKT"],
+      "name": "MediaMarkt",
+      "category": "Техника"
+    },
+    {
+      "id": "fnac",
+      "patterns": ["FNAC"],
+      "name": "Fnac",
+      "category": "Техника"
     }
   ],
   "fashion": [
     {
       "id": "hm",
-      "patterns": ["H&M", "H & M", "HENNES", "MAURITZ"],
+      "patterns": ["H&M", "HENNES", "MAURITZ"],
       "name": "H&M",
       "category": "Облекло"
     },
     {
       "id": "zara",
-      "patterns": ["ZARA", "ЗАРА"],
+      "patterns": ["ZARA BULGARIA", "ZARA HOME", "ZARA COM", "ЗАРА БЪЛГАРИЯ"],
       "name": "Zara",
       "category": "Облекло"
     },
@@ -180,13 +210,13 @@
     },
     {
       "id": "reserved",
-      "patterns": ["RESERVED", "РЕЗЕРВЕД"],
+      "patterns": ["RESERVED BULGARIA", "RESERVED BG", "RESERVED COM", "РЕЗЕРВЕД"],
       "name": "Reserved",
       "category": "Облекло"
     },
     {
       "id": "itx",
-      "patterns": ["ITX", "АЙ ТИ ЕКС", "MOHITO"],
+      "patterns": ["ITX", "АЙ ТИ ЕКС"],
       "name": "ITX Bulgaria (Zara, Pull&Bear, Stradivarius, Bershka, Mango)",
       "category": "Облекло"
     },
@@ -206,6 +236,180 @@
       "id": "humanik",
       "patterns": ["HUMANIK", "ХУМАНИК"],
       "name": "Humanik",
+      "category": "Облекло"
+    },
+    {
+      "id": "mohito",
+      "patterns": ["MOHITO"],
+      "name": "Mohito",
+      "category": "Облекло"
+    },
+    {
+      "id": "pull-and-bear",
+      "patterns": ["PULL&BEAR", "PULL AND BEAR"],
+      "name": "Pull&Bear",
+      "category": "Облекло"
+    },
+    {
+      "id": "bershka",
+      "patterns": ["BERSHKA"],
+      "name": "Bershka",
+      "category": "Облекло"
+    },
+    {
+      "id": "stradivarius",
+      "patterns": ["STRADIVARIUS"],
+      "name": "Stradivarius",
+      "category": "Облекло"
+    },
+    {
+      "id": "massimo-dutti",
+      "patterns": ["MASSIMO DUTTI"],
+      "name": "Massimo Dutti",
+      "category": "Облекло"
+    },
+    {
+      "id": "oysho",
+      "patterns": ["OYSHO"],
+      "name": "Oysho",
+      "category": "Облекло"
+    },
+    {
+      "id": "lc-waikiki",
+      "patterns": ["LC WAIKIKI", "LCWAIKIKI"],
+      "name": "LC Waikiki",
+      "category": "Облекло"
+    },
+    {
+      "id": "mango",
+      "patterns": ["MANGO OUTLET", "MANGO COM"],
+      "name": "Mango",
+      "category": "Облекло"
+    },
+    {
+      "id": "ccc",
+      "patterns": ["CCC SHOES", "CCC BULGARIA"],
+      "name": "CCC",
+      "category": "Облекло"
+    },
+    {
+      "id": "tom-tailor",
+      "patterns": ["TOM TAILOR", "ТОМ ТЕЙЛЪР"],
+      "name": "Tom Tailor",
+      "category": "Облекло"
+    },
+    {
+      "id": "s-oliver",
+      "patterns": ["S OLIVER", "SOLIVER"],
+      "name": "s.Oliver",
+      "category": "Облекло"
+    },
+    {
+      "id": "jack-jones",
+      "patterns": ["JACK JONES", "JACK AND JONES"],
+      "name": "Jack & Jones",
+      "category": "Облекло"
+    },
+    {
+      "id": "vero-moda",
+      "patterns": ["VERO MODA"],
+      "name": "Vero Moda",
+      "category": "Облекло"
+    },
+    {
+      "id": "nike",
+      "patterns": ["NIKE"],
+      "name": "Nike",
+      "category": "Облекло"
+    },
+    {
+      "id": "adidas",
+      "patterns": ["ADIDAS", "АДИДАС"],
+      "name": "Adidas",
+      "category": "Облекло"
+    },
+    {
+      "id": "puma",
+      "patterns": ["PUMA COM", "PUMA STORE", "PUMA OUTLET"],
+      "name": "Puma",
+      "category": "Облекло"
+    },
+    {
+      "id": "calzedonia",
+      "patterns": ["CALZEDONIA"],
+      "name": "Calzedonia",
+      "category": "Облекло"
+    },
+    {
+      "id": "intimissimi",
+      "patterns": ["INTIMISSIMI"],
+      "name": "Intimissimi",
+      "category": "Облекло"
+    },
+    {
+      "id": "benetton",
+      "patterns": ["BENETTON"],
+      "name": "Benetton",
+      "category": "Облекло"
+    },
+    {
+      "id": "skechers",
+      "patterns": ["SKECHERS"],
+      "name": "Skechers",
+      "category": "Облекло"
+    },
+    {
+      "id": "geox",
+      "patterns": ["GEOX"],
+      "name": "Geox",
+      "category": "Облекло"
+    },
+    {
+      "id": "bonprix",
+      "patterns": ["BONPRIX"],
+      "name": "Bonprix",
+      "category": "Облекло"
+    },
+    {
+      "id": "answear",
+      "patterns": ["ANSWEAR"],
+      "name": "Answear",
+      "category": "Облекло"
+    },
+    {
+      "id": "remixshop",
+      "patterns": ["REMIXSHOP"],
+      "name": "Remixshop",
+      "category": "Облекло"
+    },
+    {
+      "id": "fashion-days",
+      "patterns": ["FASHION DAYS", "FASHIONDAYS"],
+      "name": "Fashion Days",
+      "category": "Облекло"
+    },
+    {
+      "id": "about-you",
+      "patterns": ["ABOUT YOU", "ABOUTYOU"],
+      "name": "About You",
+      "category": "Облекло"
+    },
+    {
+      "id": "zalando",
+      "patterns": ["ZALANDO"],
+      "name": "Zalando",
+      "category": "Облекло"
+    },
+    {
+      "id": "asos",
+      "patterns": ["ASOS"],
+      "name": "ASOS",
+      "category": "Облекло"
+    },
+    {
+      "id": "bestsecret",
+      "patterns": ["BESTSECRET", "BEST SECRET"],
+      "name": "BestSecret",
       "category": "Облекло"
     }
   ],
@@ -239,12 +443,52 @@
       "patterns": ["FRAMAR", "ФРАМАР"],
       "name": "Framar",
       "category": "Здраве"
+    },
+    {
+      "id": "dental",
+      "patterns": ["DENTAL", "ДЕНТАЛ"],
+      "name": "Дентални услуги",
+      "category": "Здраве"
+    },
+    {
+      "id": "optics",
+      "patterns": ["OPTIC", "OPTICS", "OPTIKA", "ОПТИКА"],
+      "name": "Оптика",
+      "category": "Здраве"
+    },
+    {
+      "id": "pharmacies",
+      "patterns": [
+        "APTEKA",
+        "АПТЕКА",
+        "PHARMACY",
+        "PHARMACIE",
+        "FARMA",
+        "FARMACIA",
+        "FARMACIE",
+        "APOTHEKE",
+        "ECZANE"
+      ],
+      "name": "Аптеки",
+      "category": "Здраве"
+    },
+    {
+      "id": "apteki-366",
+      "patterns": ["APTEKA 36.6", "APTEKI 36.6", "АПТЕКА 36.6", "АПТЕКИ 36.6"],
+      "name": "Аптеки 36.6",
+      "category": "Здраве"
+    },
+    {
+      "id": "helpnet",
+      "patterns": ["HELP NET", "ХЕЛП НЕТ"],
+      "name": "Help Net",
+      "category": "Здраве"
     }
   ],
   "car": [
     {
       "id": "shell",
-      "patterns": ["SHELL", "ШЕЛ"],
+      "patterns": ["SHELL"],
       "name": "Shell",
       "category": "Транспорт"
     },
@@ -262,7 +506,7 @@
     },
     {
       "id": "eko",
-      "patterns": ["EKO BULGARIA", "EKO", "ЕКО"],
+      "patterns": ["EKO BULGARIA", "EKO BG", "ЕКО БЪЛГАРИЯ"],
       "name": "EKO",
       "category": "Транспорт"
     },
@@ -280,7 +524,7 @@
     },
     {
       "id": "vinetki",
-      "patterns": ["Its Vinetki", "Винетки", "Vinetki", "VINETKI"],
+      "patterns": ["VINETKI", "ВИНЕТКИ", "BGTOLL", "BG TOLL"],
       "name": "Vinetka",
       "category": "Транспорт"
     },
@@ -307,9 +551,33 @@
       "patterns": ["SAKSA OOD", "SAKSA", "САКСА"],
       "name": "Бензиностанции (SAKSA OOD)",
       "category": "Транспорт"
+    },
+    {
+      "id": "insaoil",
+      "patterns": ["INSAOIL", "INSA OIL", "ИНСА ОЙЛ"],
+      "name": "InsaOil",
+      "category": "Транспорт"
+    },
+    {
+      "id": "rompetrol",
+      "patterns": ["ROMPETROL", "РОМПЕТРОЛ"],
+      "name": "Rompetrol",
+      "category": "Транспорт"
     }
   ],
   "restaurants": [
+    {
+      "id": "amrest-coffee",
+      "patterns": ["AMREST KOFI"],
+      "name": "Starbucks",
+      "category": "Кафе"
+    },
+    {
+      "id": "amrest",
+      "patterns": ["AMREST"],
+      "name": "KFC / Burger King (AmRest)",
+      "category": "Ресторанти"
+    },
     {
       "id": "dominos",
       "patterns": ["DOMINOS", "DOMINO'S", "ДОМИНОС"],
@@ -318,7 +586,7 @@
     },
     {
       "id": "mcdonalds",
-      "patterns": ["MCDONALD", "MCDONALD'S", "МАКДОНАЛДС"],
+      "patterns": ["MCDONALD", "MCDONALDS", "МАКДОНАЛДС"],
       "name": "McDonald's",
       "category": "Ресторанти"
     },
@@ -330,7 +598,7 @@
     },
     {
       "id": "happybar",
-      "patterns": ["HAPPY BAR", "HAPPYBAR", "ХЕПИ БАР", "HAPPY"],
+      "patterns": ["HAPPY BAR", "HAPPYBAR", "ХЕПИ БАР", "HAPPY BG", "DOSTAVKA HAPPY"],
       "name": "Happy Bar & Grill",
       "category": "Ресторанти"
     },
@@ -369,12 +637,72 @@
       "patterns": ["BMS", "БМС"],
       "name": "Bms",
       "category": "Ресторанти"
+    },
+    {
+      "id": "bolt-food",
+      "patterns": ["BOLT FOOD"],
+      "name": "Bolt Food",
+      "category": "Ресторанти"
+    },
+    {
+      "id": "uber-eats",
+      "patterns": ["UBER EATS", "UBEREATS"],
+      "name": "Uber Eats",
+      "category": "Ресторанти"
+    },
+    {
+      "id": "burger-king",
+      "patterns": ["BURGER KING", "БЪРГЪР КИНГ"],
+      "name": "Burger King",
+      "category": "Ресторанти"
+    },
+    {
+      "id": "glovo",
+      "patterns": ["GLOVO", "ГЛОВО"],
+      "name": "Glovo",
+      "category": "Ресторанти"
+    },
+    {
+      "id": "foodpanda",
+      "patterns": ["FOODPANDA"],
+      "name": "Foodpanda",
+      "category": "Ресторанти"
+    },
+    {
+      "id": "takeaway",
+      "patterns": ["TAKEAWAY COM", "JUST EAT TAKEAWAY"],
+      "name": "Takeaway.com",
+      "category": "Ресторанти"
+    },
+    {
+      "id": "papa-johns",
+      "patterns": ["PAPA JOHNS", "PAPA JOHN S"],
+      "name": "Papa Johns",
+      "category": "Ресторанти"
+    },
+    {
+      "id": "krispy-kreme",
+      "patterns": ["KRISPY KREME"],
+      "name": "Krispy Kreme",
+      "category": "Кафе"
+    },
+    {
+      "id": "fornetti",
+      "patterns": ["FORNETTI", "ФОРНЕТИ"],
+      "name": "Fornetti",
+      "category": "Кафе"
+    },
+    {
+      "id": "selecta",
+      "patterns": ["SELECTA SAS", "SELECTA"],
+      "name": "Selecta",
+      "category": "Храна"
     }
   ],
   "utilities": [
     {
       "id": "energopro",
-      "patterns": ["ENERGO-PRO", "ENERGO PRO", "ЕНЕРГО-ПРО", "ЕНЕРГО ПРО", "ENERGOPRO"],
+      "patterns": ["ENERGO-PRO", "ENERGOPRO", "ЕНЕРГО-ПРО"],
       "name": "Energo-Pro",
       "category": "Битови"
     },
@@ -388,19 +716,22 @@
       "id": "vivacom",
       "patterns": ["VIVACOM", "ВИВАКОМ"],
       "name": "Vivacom",
-      "category": "Битови"
+      "category": "Битови",
+      "canBeSubscription": true
     },
     {
       "id": "a1",
-      "patterns": ["A1 BULGARIA", "A1", "А1"],
+      "patterns": ["A1 BULGARIA", "A1 BG", "А1 БЪЛГАРИЯ"],
       "name": "A1",
-      "category": "Битови"
+      "category": "Битови",
+      "canBeSubscription": true
     },
     {
       "id": "yettel",
-      "patterns": ["YETTEL", "ЙЕТЕЛ"],
+      "patterns": ["YETTEL", "ЙЕТЕЛ", "TELENOR"],
       "name": "Yettel",
-      "category": "Битови"
+      "category": "Битови",
+      "canBeSubscription": true
     },
     {
       "id": "toplofikacia",
@@ -412,6 +743,44 @@
       "id": "sofiyskavoda",
       "patterns": ["SOFIYSKA VODA", "СОФИЙСКА ВОДА", "SOFIJSKA VODA"],
       "name": "Софийска вода",
+      "category": "Битови"
+    },
+    {
+      "id": "electrohold",
+      "patterns": ["ELECTROHOLD", "ЕЛЕКТРОХОЛД"],
+      "name": "Electrohold",
+      "category": "Битови"
+    },
+    {
+      "id": "evn",
+      "patterns": ["EVN BULGARIA", "EVN BG", "EVN БЪЛГАРИЯ"],
+      "name": "EVN",
+      "category": "Битови"
+    },
+    {
+      "id": "bulsatcom",
+      "patterns": ["BULSATCOM", "БУЛСАТКОМ"],
+      "name": "Bulsatcom",
+      "category": "Битови",
+      "canBeSubscription": true
+    },
+    {
+      "id": "neterra",
+      "patterns": ["NETERRA", "НЕТЕРА"],
+      "name": "Neterra",
+      "category": "Битови",
+      "canBeSubscription": true
+    },
+    {
+      "id": "overgas",
+      "patterns": ["OVERGAS", "ОВЕРГАЗ"],
+      "name": "Overgas",
+      "category": "Битови"
+    },
+    {
+      "id": "bulgargaz",
+      "patterns": ["BULGARGAZ", "БУЛГАРГАЗ"],
+      "name": "Булгаргаз",
       "category": "Битови"
     }
   ],
@@ -460,7 +829,7 @@
     },
     {
       "id": "sameday",
-      "patterns": ["SAMEDAY", "SAME DAY", "СЕЙМ ДЕЙ"],
+      "patterns": ["SAMEDAY", "СЕЙМ ДЕЙ"],
       "name": "Sameday",
       "category": "Онлайн пазаруване"
     },
@@ -472,8 +841,14 @@
     },
     {
       "id": "bulpost",
-      "patterns": ["BULPOST", "BULGARIAN POST", "БЪЛГАРСКИ ПОЩИ"],
+      "patterns": ["BULPOST", "BULGARIAN POST", "BULGARIAN POSTS", "БЪЛГАРСКИ ПОЩИ"],
       "name": "Bulpost",
+      "category": "Онлайн пазаруване"
+    },
+    {
+      "id": "boxnow",
+      "patterns": ["BOX NOW", "BOXNOW", "БОКС НАУ"],
+      "name": "Box Now",
       "category": "Онлайн пазаруване"
     }
   ],
@@ -511,7 +886,7 @@
     },
     {
       "id": "ozone",
-      "patterns": ["OZONE", "ОЗОН"],
+      "patterns": ["OZONE BG"],
       "name": "Ozone.bg",
       "category": "Онлайн пазаруване"
     },
@@ -519,6 +894,42 @@
       "id": "emag",
       "patterns": ["EMAG", "E-MAG", "ЕМАГ"],
       "name": "eMAG",
+      "category": "Онлайн пазаруване"
+    },
+    {
+      "id": "microsoft-store",
+      "patterns": ["MICROSOFT STORE"],
+      "name": "Microsoft Store",
+      "category": "Онлайн пазаруване"
+    },
+    {
+      "id": "etsy",
+      "patterns": ["ETSY"],
+      "name": "Etsy",
+      "category": "Онлайн пазаруване"
+    },
+    {
+      "id": "vinted",
+      "patterns": ["VINTED"],
+      "name": "Vinted",
+      "category": "Онлайн пазаруване"
+    },
+    {
+      "id": "allegro",
+      "patterns": ["ALLEGRO PL"],
+      "name": "Allegro",
+      "category": "Онлайн пазаруване"
+    },
+    {
+      "id": "gumroad",
+      "patterns": ["GUMROAD"],
+      "name": "Gumroad",
+      "category": "Онлайн пазаруване"
+    },
+    {
+      "id": "kindle",
+      "patterns": ["KINDLE SVCS"],
+      "name": "Kindle",
       "category": "Онлайн пазаруване"
     }
   ],
@@ -531,29 +942,32 @@
     },
     {
       "id": "booking",
-      "patterns": ["BOOKING.COM", "BOOKING COM", "BOOKING", "БУКИНГ"],
+      "patterns": ["BOOKING.COM"],
       "name": "Booking.com",
-      "category": "Почивки",
-      "canBeSubscription": true
+      "category": "Почивки"
     },
     {
       "id": "ryanair",
       "patterns": ["RYANAIR", "RYAN AIR", "РАЙЪНЕЪР"],
       "name": "Ryanair",
-      "category": "Почивки",
-      "canBeSubscription": true
+      "category": "Почивки"
     },
     {
       "id": "wizzair",
       "patterns": ["WIZZAIR", "WIZZ AIR", "УИЗЕЪР"],
       "name": "Wizz Air",
-      "category": "Почивки",
-      "canBeSubscription": true
+      "category": "Почивки"
     },
     {
       "id": "airalo",
       "patterns": ["AIRALO", "АИРАЛО"],
       "name": "Airalo",
+      "category": "Почивки"
+    },
+    {
+      "id": "holafly",
+      "patterns": ["HOLAFLY"],
+      "name": "Holafly",
       "category": "Почивки"
     }
   ],
@@ -566,7 +980,7 @@
     },
     {
       "id": "bolt",
-      "patterns": ["BOLT", "БОЛТ"],
+      "patterns": ["BOLT EU", "BOLT OPERATIONS"],
       "name": "Bolt",
       "category": "Транспорт"
     },
@@ -575,6 +989,55 @@
       "patterns": ["BDZ", "БДЖ", "BULGARIAN STATE RAILWAYS"],
       "name": "БДЖ",
       "category": "Транспорт"
+    },
+    {
+      "id": "mpark",
+      "patterns": ["MPARK"],
+      "name": "mPark",
+      "category": "Транспорт"
+    },
+    {
+      "id": "urban-mobility",
+      "patterns": ["URBAN MOBILITY", "ЦЕНТЪР ЗА ГРАДСКА МОБИЛНОСТ"],
+      "name": "Градски транспорт (ЦГМ)",
+      "category": "Транспорт"
+    },
+    {
+      "id": "sofia-metro",
+      "patterns": ["METROPOLITEN", "МЕТРОПОЛИТЕН"],
+      "name": "Метро София",
+      "category": "Транспорт"
+    },
+    {
+      "id": "flixbus",
+      "patterns": ["FLIXBUS", "FLIX BUS", "ФЛИКСБУС"],
+      "name": "FlixBus",
+      "category": "Транспорт"
+    },
+    {
+      "id": "union-ivkoni",
+      "patterns": ["UNION IVKONI", "ЮНИОН ИВКОНИ"],
+      "name": "Union Ivkoni",
+      "category": "Транспорт"
+    },
+    {
+      "id": "blablacar",
+      "patterns": ["BLABLACAR"],
+      "name": "BlaBlaCar",
+      "category": "Транспорт"
+    },
+    {
+      "id": "freenow",
+      "patterns": ["FREENOW"],
+      "name": "Free Now",
+      "category": "Транспорт"
+    },
+    {
+      "id": "uber-one",
+      "patterns": ["UBER ONE"],
+      "name": "Uber One",
+      "category": "Абонаменти",
+      "canBeSubscription": true
     }
   ],
   "home": [
@@ -598,7 +1061,7 @@
     },
     {
       "id": "bricolage",
-      "patterns": ["MR BRICOLAGE", "MR.BRICOLAGE", "БРИКОЛАЖ"],
+      "patterns": ["MR BRICOLAGE", "БРИКОЛАЖ", "BRICOLAGE BULGARIA"],
       "name": "Mr. Bricolage",
       "category": "Жилище"
     },
@@ -616,27 +1079,69 @@
     },
     {
       "id": "bultex",
-      "patterns": ["BULTEX", "БУЛЕКС"],
+      "patterns": ["BULTEX", "БУЛТЕКС"],
       "name": "Bultex",
+      "category": "Жилище"
+    },
+    {
+      "id": "jumbo",
+      "patterns": ["JUMBO"],
+      "name": "Jumbo",
+      "category": "Жилище"
+    },
+    {
+      "id": "english-home",
+      "patterns": ["ENGLISH HOME"],
+      "name": "English Home",
+      "category": "Жилище"
+    },
+    {
+      "id": "momax",
+      "patterns": ["MOMAX", "MOEMAX"],
+      "name": "Mömax",
+      "category": "Жилище"
+    },
+    {
+      "id": "aiko",
+      "patterns": ["AIKO BG"],
+      "name": "Aiko",
+      "category": "Жилище"
+    },
+    {
+      "id": "bauhaus",
+      "patterns": ["BAUHAUS BULGARIA", "BAUHAUS BG"],
+      "name": "Bauhaus",
+      "category": "Жилище"
+    },
+    {
+      "id": "leroy-merlin",
+      "patterns": ["LEROY MERLIN"],
+      "name": "Leroy Merlin",
+      "category": "Жилище"
+    },
+    {
+      "id": "castorama",
+      "patterns": ["CASTORAMA"],
+      "name": "Castorama",
       "category": "Жилище"
     }
   ],
   "entertainment": [
     {
       "id": "cinemacity",
-      "patterns": ["CINEMA CITY", "CINEMACITY", "СИНЕМА СИТИ"],
+      "patterns": ["CINEMA CITY", "CINEMACITY", "СИНЕМА СИТИ", "SINEMA SITI"],
       "name": "Cinema City",
       "category": "Развлечения"
     },
     {
       "id": "arena",
-      "patterns": ["ARENA CINEMA", "ARENA", "АРЕНА"],
+      "patterns": ["ARENA CINEMA", "ARENA CINEMAS", "КИНО АРЕНА"],
       "name": "Arena Cinema",
       "category": "Развлечения"
     },
     {
       "id": "themall",
-      "patterns": ["THE MALL", "MALL GALLERIA", "МОЛ"],
+      "patterns": ["THE MALL", "MALL GALLERIA"],
       "name": "The Mall",
       "category": "Развлечения"
     },
@@ -648,7 +1153,7 @@
     },
     {
       "id": "paradise",
-      "patterns": ["PARADISE CENTER", "PARADISE", "ПАРАДАЙС"],
+      "patterns": ["PARADISE CENTER", "ПАРАДАЙС ЦЕНТЪР"],
       "name": "Paradise Center",
       "category": "Развлечения"
     },
@@ -656,6 +1161,30 @@
       "id": "cineland",
       "patterns": ["CINELAND", "СИНЕЛЕНД"],
       "name": "Cineland",
+      "category": "Развлечения"
+    },
+    {
+      "id": "eventim",
+      "patterns": ["EVENTIM"],
+      "name": "Eventim",
+      "category": "Развлечения"
+    },
+    {
+      "id": "ticketportal",
+      "patterns": ["TICKETPORTAL", "ТИКЕТПОРТАЛ"],
+      "name": "Ticketportal",
+      "category": "Развлечения"
+    },
+    {
+      "id": "bileti-bg",
+      "patterns": ["BILETI BG"],
+      "name": "Bileti.bg",
+      "category": "Развлечения"
+    },
+    {
+      "id": "ticketmaster",
+      "patterns": ["TICKETMASTER"],
+      "name": "Ticketmaster",
       "category": "Развлечения"
     }
   ],
@@ -668,13 +1197,13 @@
     },
     {
       "id": "lilly",
-      "patterns": ["LILLY", "ЛИЛИ", "LILI"],
+      "patterns": ["LILLY DROGERIE", "LILI DR", "ЛИЛИ ДРОГЕРИЕ"],
       "name": "Lilly",
       "category": "Здраве"
     },
     {
       "id": "douglas",
-      "patterns": ["DOUGLAS", "ДЪГЛАС"],
+      "patterns": ["DOUGLAS BULGARIA", "DOUGLAS BG", "DOUGLAS PARFUMERIE", "PARFUMERIE DOUGLAS"],
       "name": "Douglas",
       "category": "Здраве"
     },
@@ -689,12 +1218,36 @@
       "patterns": ["NOTINO", "НОТИНО"],
       "name": "Notino",
       "category": "Здраве"
+    },
+    {
+      "id": "makeup-bg",
+      "patterns": ["MAKEUP BG"],
+      "name": "Makeup.bg",
+      "category": "Здраве"
+    },
+    {
+      "id": "avon",
+      "patterns": ["AVON COSMETICS", "AVON BULGARIA"],
+      "name": "Avon",
+      "category": "Здраве"
+    },
+    {
+      "id": "oriflame",
+      "patterns": ["ORIFLAME", "ОРИФЛЕЙМ"],
+      "name": "Oriflame",
+      "category": "Здраве"
+    },
+    {
+      "id": "yves-rocher",
+      "patterns": ["YVES ROCHER", "ИВ РОШЕ"],
+      "name": "Yves Rocher",
+      "category": "Здраве"
     }
   ],
   "financial": [
     {
       "id": "easypay",
-      "patterns": ["EASYPAY", "EASY PAY", "ИЗИПЕЙ"],
+      "patterns": ["EASYPAY", "ИЗИПЕЙ"],
       "name": "EasyPay",
       "category": "Битови"
     },
@@ -706,7 +1259,7 @@
     },
     {
       "id": "nap",
-      "patterns": ["TD NAP", "NAP", "НАП"],
+      "patterns": ["TD NAP", "НАП"],
       "name": "Бирника (НАП)",
       "category": "Данъци и такси"
     }
@@ -726,15 +1279,15 @@
     },
     {
       "id": "facebook-ads",
-      "patterns": ["FB ME ADS", "FACEBOOK ADS", "META ADS", "FB ADS"],
+      "patterns": ["FB ME ADS", "FACEBOOK ADS", "META ADS", "FB ADS", "FACEBK"],
       "name": "Facebook Ads",
-      "category": "Други"
+      "category": "Реклама"
     },
     {
       "id": "tiktok-ads",
       "patterns": ["TIKTOK COM EN TIKTOK PROMOTE", "TIKTOK PROMOTE", "TIKTOK ADS"],
       "name": "TikTok Ads",
-      "category": "Други"
+      "category": "Реклама"
     }
   ],
   "subscriptions": [
@@ -754,7 +1307,7 @@
     },
     {
       "id": "disney",
-      "patterns": ["DISNEY"],
+      "patterns": ["DISNEY PLUS", "DISNEYPLUS"],
       "name": "Disney+",
       "category": "Абонаменти",
       "canBeSubscription": true
@@ -782,7 +1335,7 @@
     },
     {
       "id": "apple",
-      "patterns": ["APPLE", "APPLE.COM", "ICLOUD"],
+      "patterns": ["APPLE COM", "ITUNES", "ICLOUD", "APPLE STORE"],
       "name": "Apple",
       "category": "Абонаменти",
       "canBeSubscription": true
@@ -800,18 +1353,207 @@
       "name": "Anomaly",
       "category": "Абонаменти",
       "canBeSubscription": true
+    },
+    {
+      "id": "microsoft-365",
+      "patterns": ["MICROSOFT 365"],
+      "name": "Microsoft 365",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "google-one",
+      "patterns": ["GOOGLE ONE"],
+      "name": "Google One",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "anthropic",
+      "patterns": ["ANTHROPIC", "CLAUDE AI"],
+      "name": "Claude (Anthropic)",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "elevenlabs",
+      "patterns": ["ELEVENLABS"],
+      "name": "ElevenLabs",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "patreon",
+      "patterns": ["PATREON"],
+      "name": "Patreon",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "ko-fi",
+      "patterns": ["KO FI COM"],
+      "name": "Ko-fi",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "substack",
+      "patterns": ["SUBSTACK"],
+      "name": "Substack",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "prime-video",
+      "patterns": ["PRIME VIDEO", "AMAZON PRIME"],
+      "name": "Amazon Prime",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "skyshowtime",
+      "patterns": ["SKYSHOWTIME", "SKY SHOWTIME"],
+      "name": "SkyShowtime",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "crunchyroll",
+      "patterns": ["CRUNCHYROLL"],
+      "name": "Crunchyroll",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "twitch",
+      "patterns": ["TWITCH"],
+      "name": "Twitch",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "deezer",
+      "patterns": ["DEEZER"],
+      "name": "Deezer",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "youtube-premium",
+      "patterns": ["YOUTUBE PREMIUM", "YOUTUBEPREMIUM", "YOUTUBE MUSIC"],
+      "name": "YouTube Premium",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "google-play",
+      "patterns": ["GOOGLE PLAY"],
+      "name": "Google Play",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "audible",
+      "patterns": ["AUDIBLE COM", "AUDIBLE UK", "AUDIBLE DE"],
+      "name": "Audible",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "kindle-unlimited",
+      "patterns": ["KINDLE UNLIMITED"],
+      "name": "Kindle Unlimited",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "discord",
+      "patterns": ["DISCORD NITRO", "DISCORD COM"],
+      "name": "Discord Nitro",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "telegram-premium",
+      "patterns": ["TELEGRAM PREMIUM"],
+      "name": "Telegram Premium",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "x-premium",
+      "patterns": ["X CORP", "TWITTER"],
+      "name": "X Premium",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "linkedin",
+      "patterns": ["LINKEDIN"],
+      "name": "LinkedIn",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "tinder",
+      "patterns": ["TINDER"],
+      "name": "Tinder",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "bumble",
+      "patterns": ["BUMBLE"],
+      "name": "Bumble",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "nyt",
+      "patterns": ["NEW YORK TIMES", "NYTIMES"],
+      "name": "The New York Times",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "ft",
+      "patterns": ["FINANCIAL TIMES"],
+      "name": "Financial Times",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "economist",
+      "patterns": ["THE ECONOMIST"],
+      "name": "The Economist",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "wapo",
+      "patterns": ["WASHINGTON POST"],
+      "name": "The Washington Post",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "strava",
+      "patterns": ["STRAVA"],
+      "name": "Strava",
+      "category": "Абонаменти",
+      "canBeSubscription": true
     }
   ],
   "coffee": [
     {
       "id": "starbucks",
-      "patterns": ["STARBUCKS", "СТАРБЪКС", "AMREST"],
+      "patterns": ["STARBUCKS", "СТАРБЪКС"],
       "name": "Starbucks",
       "category": "Кафе"
     },
     {
       "id": "costa",
-      "patterns": ["COSTA", "КОСТА"],
+      "patterns": ["COSTA COFFEE", "КОСТА КАФЕ"],
       "name": "Costa Coffee",
       "category": "Кафе"
     }
@@ -821,6 +1563,57 @@
       "id": "decathlon",
       "patterns": ["DECATHLON", "ДЕКАТЛОН", "DEKATLON"],
       "name": "Decathlon",
+      "category": "Спорт"
+    },
+    {
+      "id": "gymbeam",
+      "patterns": ["GYMBEAM"],
+      "name": "GymBeam",
+      "category": "Спорт"
+    },
+    {
+      "id": "myprotein",
+      "patterns": ["MYPROTEIN", "MY PROTEIN"],
+      "name": "Myprotein",
+      "category": "Спорт"
+    },
+    {
+      "id": "pulse-fitness",
+      "patterns": ["PULSE FITNESS", "PULSEFITNESS", "ПУЛС ФИТНЕС"],
+      "name": "Pulse Fitness",
+      "category": "Спорт",
+      "canBeSubscription": true
+    },
+    {
+      "id": "multisport",
+      "patterns": ["MULTISPORT"],
+      "name": "MultiSport",
+      "category": "Спорт",
+      "canBeSubscription": true
+    },
+    {
+      "id": "basic-fit",
+      "patterns": ["BASIC FIT", "BASICFIT"],
+      "name": "Basic-Fit",
+      "category": "Спорт",
+      "canBeSubscription": true
+    },
+    {
+      "id": "sport-depot",
+      "patterns": ["SPORT DEPOT", "SPORTDEPOT", "СПОРТ ДЕПО"],
+      "name": "Sport Depot",
+      "category": "Спорт"
+    },
+    {
+      "id": "sportisimo",
+      "patterns": ["SPORTISIMO"],
+      "name": "Sportisimo",
+      "category": "Спорт"
+    },
+    {
+      "id": "intersport",
+      "patterns": ["INTERSPORT", "ИНТЕРСПОРТ"],
+      "name": "Intersport",
       "category": "Спорт"
     }
   ],
@@ -848,7 +1641,7 @@
     },
     {
       "id": "university",
-      "patterns": ["УНИВЕРСИТЕТ", "UNIVERSITY", "UNIVERSITET", "UNIVERSI"],
+      "patterns": ["УНИВЕРСИТЕТ", "UNIVERSITY", "UNIVERSITET"],
       "name": "Университет",
       "category": "Образование",
       "canBeSubscription": true
@@ -859,14 +1652,1257 @@
       "name": "Уча се",
       "category": "Образование",
       "canBeSubscription": true
+    },
+    {
+      "id": "duolingo",
+      "patterns": ["DUOLINGO"],
+      "name": "Duolingo",
+      "category": "Образование",
+      "canBeSubscription": true
     }
   ],
   "loans": [
     {
       "id": "credit",
-      "patterns": ["ЗАЕМ", "КРЕДИТ", "CREDIT", "РЕВОЛВИРАНЕ"],
+      "patterns": ["ЗАЕМ", "КРЕДИТ", "РЕВОЛВИРАНЕ"],
       "name": "Кредит/Заем",
       "category": "Кредити"
+    }
+  ],
+  "discount": [
+    {
+      "id": "halfprice",
+      "patterns": ["HALFPRICE", "HALF PRICE BULGARIA"],
+      "name": "Halfprice",
+      "category": "Облекло"
+    },
+    {
+      "id": "tedi",
+      "patterns": ["TEDI", "TEDI BULGARIA", "ТЕДИ БЪЛГАРИЯ"],
+      "name": "TEDi",
+      "category": "Жилище"
+    },
+    {
+      "id": "flying-tiger",
+      "patterns": ["FLYING TIGER", "FLYING TIGER COPENHAGEN"],
+      "name": "Flying Tiger",
+      "category": "Други"
+    },
+    {
+      "id": "miniso",
+      "patterns": ["MINISO", "МИНИСО"],
+      "name": "Miniso",
+      "category": "Други"
+    }
+  ],
+  "books": [
+    {
+      "id": "siela",
+      "patterns": ["SIELA", "СИЕЛА"],
+      "name": "Siela",
+      "category": "Други"
+    },
+    {
+      "id": "helikon",
+      "patterns": ["HELIKON", "ХЕЛИКОН"],
+      "name": "Helikon",
+      "category": "Други"
+    },
+    {
+      "id": "orange-center",
+      "patterns": ["ORANGE CENTER", "ORANGECENTER"],
+      "name": "Orange Center",
+      "category": "Други"
+    }
+  ],
+  "restaurantsabroad": [
+    {
+      "id": "wagamama",
+      "patterns": ["WAGAMAMA"],
+      "name": "Wagamama",
+      "category": "Ресторанти"
+    },
+    {
+      "id": "honest-burger",
+      "patterns": ["HONEST BURGER"],
+      "name": "Honest Burger",
+      "category": "Ресторанти"
+    },
+    {
+      "id": "five-guys",
+      "patterns": ["FIVE GUYS"],
+      "name": "Five Guys",
+      "category": "Ресторанти"
+    },
+    {
+      "id": "shake-shack",
+      "patterns": ["SHAKE SHACK"],
+      "name": "Shake Shack",
+      "category": "Ресторанти"
+    },
+    {
+      "id": "nandos",
+      "patterns": ["NANDOS", "NANDO'S"],
+      "name": "Nando's",
+      "category": "Ресторанти"
+    },
+    {
+      "id": "leon",
+      "patterns": ["LEON RESTAURANTS"],
+      "name": "Leon",
+      "category": "Ресторанти"
+    },
+    {
+      "id": "itsu",
+      "patterns": ["ITSU"],
+      "name": "Itsu",
+      "category": "Ресторанти"
+    },
+    {
+      "id": "wasabi",
+      "patterns": ["WASABI SUSHI"],
+      "name": "Wasabi",
+      "category": "Ресторанти"
+    },
+    {
+      "id": "vapiano",
+      "patterns": ["VAPIANO"],
+      "name": "Vapiano",
+      "category": "Ресторанти"
+    },
+    {
+      "id": "dean-and-david",
+      "patterns": ["DEAN AND DAVID", "DEAN AND DAVI", "DEAN DAVID"],
+      "name": "Dean & David",
+      "category": "Ресторанти"
+    },
+    {
+      "id": "big-fernand",
+      "patterns": ["BIG FERNAND"],
+      "name": "Big Fernand",
+      "category": "Ресторанти"
+    },
+    {
+      "id": "pokawa",
+      "patterns": ["POKAWA"],
+      "name": "Pokawa",
+      "category": "Ресторанти"
+    },
+    {
+      "id": "flunch",
+      "patterns": ["FLUNCH"],
+      "name": "Flunch",
+      "category": "Ресторанти"
+    },
+    {
+      "id": "pizza-express",
+      "patterns": ["PIZZA EXPRESS", "PIZZAEXPRESS"],
+      "name": "Pizza Express",
+      "category": "Ресторанти"
+    },
+    {
+      "id": "yo-sushi",
+      "patterns": ["YO SUSHI"],
+      "name": "YO! Sushi",
+      "category": "Ресторанти"
+    },
+    {
+      "id": "greggs",
+      "patterns": ["GREGGS"],
+      "name": "Greggs",
+      "category": "Кафе"
+    },
+    {
+      "id": "paul",
+      "patterns": ["PAUL BOULANGERIE"],
+      "name": "Paul",
+      "category": "Кафе"
+    },
+    {
+      "id": "brioche-doree",
+      "patterns": ["BRIOCHE DOREE"],
+      "name": "Brioche Dorée",
+      "category": "Кафе"
+    },
+    {
+      "id": "columbus-cafe",
+      "patterns": ["COLUMBUS CAFE"],
+      "name": "Columbus Café",
+      "category": "Кафе"
+    },
+    {
+      "id": "tim-hortons",
+      "patterns": ["TIM HORTONS"],
+      "name": "Tim Hortons",
+      "category": "Кафе"
+    },
+    {
+      "id": "dunkin",
+      "patterns": ["DUNKIN"],
+      "name": "Dunkin'",
+      "category": "Кафе"
+    },
+    {
+      "id": "caffe-nero",
+      "patterns": ["CAFFE NERO"],
+      "name": "Caffè Nero",
+      "category": "Кафе"
+    },
+    {
+      "id": "pret",
+      "patterns": ["PRET A MANGER"],
+      "name": "Pret A Manger",
+      "category": "Кафе"
+    },
+    {
+      "id": "haagen-dazs",
+      "patterns": ["HAAGEN DAZS", "HAAGEN HAZS", "HAAGENDAZS"],
+      "name": "Häagen-Dazs",
+      "category": "Кафе"
+    },
+    {
+      "id": "ben-and-jerrys",
+      "patterns": ["BEN & JERRY'S", "BEN AND JERRY S", "BENJERRYS"],
+      "name": "Ben & Jerry's",
+      "category": "Кафе"
+    }
+  ],
+  "government": [
+    {
+      "id": "egov",
+      "patterns": [
+        "MINISTRY OF E GOVERNANCE",
+        "MINISTRY OF ELECTRONIC GOVERNANCE",
+        "PAY EGOV",
+        "EGOV BG",
+        "МИНИСТЕРСТВО НА ЕЛЕКТРОННОТО УПРАВЛЕНИЕ"
+      ],
+      "name": "Електронно управление (e-gov)",
+      "category": "Данъци и такси"
+    },
+    {
+      "id": "sofia-municipality",
+      "patterns": ["SOFIA MUNICIPALITY", "СТОЛИЧНА ОБЩИНА", "STOLICHNA OBSHTINA"],
+      "name": "Столична община",
+      "category": "Данъци и такси"
+    },
+    {
+      "id": "gov-uk",
+      "patterns": ["GOV UK", "UKVI"],
+      "name": "UK Government (виза / ETA)",
+      "category": "Данъци и такси"
+    },
+    {
+      "id": "etias",
+      "patterns": ["ETIAS"],
+      "name": "ETIAS",
+      "category": "Данъци и такси"
+    }
+  ],
+  "airlines": [
+    {
+      "id": "easyjet",
+      "patterns": ["EASYJET", "EASY JET"],
+      "name": "easyJet",
+      "category": "Почивки"
+    },
+    {
+      "id": "lufthansa",
+      "patterns": ["LUFTHANSA"],
+      "name": "Lufthansa",
+      "category": "Почивки"
+    },
+    {
+      "id": "austrian",
+      "patterns": ["AUSTRIAN AIRLINES"],
+      "name": "Austrian Airlines",
+      "category": "Почивки"
+    },
+    {
+      "id": "turkish",
+      "patterns": ["TURKISH AIRLINES"],
+      "name": "Turkish Airlines",
+      "category": "Почивки"
+    },
+    {
+      "id": "pegasus",
+      "patterns": ["PEGASUS AIRLINES", "FLYPEGASUS"],
+      "name": "Pegasus Airlines",
+      "category": "Почивки"
+    },
+    {
+      "id": "aegean",
+      "patterns": ["AEGEAN AIRLINES", "AEGEANAIR"],
+      "name": "Aegean Airlines",
+      "category": "Почивки"
+    },
+    {
+      "id": "bulgaria-air",
+      "patterns": ["BULGARIA AIR", "БЪЛГАРИЯ ЕЪР"],
+      "name": "Bulgaria Air",
+      "category": "Почивки"
+    },
+    {
+      "id": "klm",
+      "patterns": ["KLM", "KLM ROYAL DUTCH"],
+      "name": "KLM",
+      "category": "Почивки"
+    },
+    {
+      "id": "air-france",
+      "patterns": ["AIR FRANCE", "AIRFRANCE"],
+      "name": "Air France",
+      "category": "Почивки"
+    },
+    {
+      "id": "british-airways",
+      "patterns": ["BRITISH AIRWAYS"],
+      "name": "British Airways",
+      "category": "Почивки"
+    },
+    {
+      "id": "swiss",
+      "patterns": ["SWISS INTERNATIONAL", "SWISS AIR"],
+      "name": "SWISS",
+      "category": "Почивки"
+    },
+    {
+      "id": "lot",
+      "patterns": ["LOT POLISH AIRLINES", "POLISH AIRLINES"],
+      "name": "LOT Polish Airlines",
+      "category": "Почивки"
+    },
+    {
+      "id": "ita-airways",
+      "patterns": ["ITA AIRWAYS"],
+      "name": "ITA Airways",
+      "category": "Почивки"
+    },
+    {
+      "id": "vueling",
+      "patterns": ["VUELING"],
+      "name": "Vueling",
+      "category": "Почивки"
+    },
+    {
+      "id": "eurowings",
+      "patterns": ["EUROWINGS"],
+      "name": "Eurowings",
+      "category": "Почивки"
+    },
+    {
+      "id": "transavia",
+      "patterns": ["TRANSAVIA"],
+      "name": "Transavia",
+      "category": "Почивки"
+    },
+    {
+      "id": "jet2",
+      "patterns": ["JET2 COM", "JET2 HOLIDAYS"],
+      "name": "Jet2",
+      "category": "Почивки"
+    },
+    {
+      "id": "emirates",
+      "patterns": ["EMIRATES AIRLINE", "EMIRATES AIRLINES", "EMIRATES COM"],
+      "name": "Emirates",
+      "category": "Почивки"
+    },
+    {
+      "id": "qatar",
+      "patterns": ["QATAR AIRWAYS"],
+      "name": "Qatar Airways",
+      "category": "Почивки"
+    },
+    {
+      "id": "finnair",
+      "patterns": ["FINNAIR"],
+      "name": "Finnair",
+      "category": "Почивки"
+    },
+    {
+      "id": "tap",
+      "patterns": ["TAP AIR PORTUGAL"],
+      "name": "TAP Air Portugal",
+      "category": "Почивки"
+    },
+    {
+      "id": "air-serbia",
+      "patterns": ["AIR SERBIA"],
+      "name": "Air Serbia",
+      "category": "Почивки"
+    }
+  ],
+  "hotels": [
+    {
+      "id": "hotels-com",
+      "patterns": ["HOTELS COM"],
+      "name": "Hotels.com",
+      "category": "Почивки"
+    },
+    {
+      "id": "expedia",
+      "patterns": ["EXPEDIA"],
+      "name": "Expedia",
+      "category": "Почивки"
+    },
+    {
+      "id": "agoda",
+      "patterns": ["AGODA"],
+      "name": "Agoda",
+      "category": "Почивки"
+    },
+    {
+      "id": "trip-com",
+      "patterns": ["TRIP COM"],
+      "name": "Trip.com",
+      "category": "Почивки"
+    },
+    {
+      "id": "vrbo",
+      "patterns": ["VRBO"],
+      "name": "Vrbo",
+      "category": "Почивки"
+    },
+    {
+      "id": "marriott",
+      "patterns": ["MARRIOTT"],
+      "name": "Marriott",
+      "category": "Почивки"
+    },
+    {
+      "id": "hilton",
+      "patterns": ["HILTON HOTELS", "HILTON GARDEN", "DOUBLETREE", "HAMPTON BY HILTON"],
+      "name": "Hilton",
+      "category": "Почивки"
+    },
+    {
+      "id": "accor",
+      "patterns": ["ACCOR", "IBIS HOTEL", "IBIS STYLES", "IBIS BUDGET", "NOVOTEL", "MERCURE HOTEL"],
+      "name": "Accor (ibis, Novotel, Mercure)",
+      "category": "Почивки"
+    },
+    {
+      "id": "radisson",
+      "patterns": ["RADISSON"],
+      "name": "Radisson",
+      "category": "Почивки"
+    },
+    {
+      "id": "ihg",
+      "patterns": ["IHG", "HOLIDAY INN", "CROWNE PLAZA", "INTERCONTINENTAL"],
+      "name": "IHG (Holiday Inn)",
+      "category": "Почивки"
+    },
+    {
+      "id": "nh-hotels",
+      "patterns": ["NH HOTEL", "NH HOTELS", "NH COLLECTION"],
+      "name": "NH Hotels",
+      "category": "Почивки"
+    },
+    {
+      "id": "eurostars",
+      "patterns": ["EUROSTARS HOTEL", "EUROSTARS HOTELS"],
+      "name": "Eurostars Hotels",
+      "category": "Почивки"
+    },
+    {
+      "id": "park-plaza",
+      "patterns": ["PARK PLAZA"],
+      "name": "Park Plaza",
+      "category": "Почивки"
+    },
+    {
+      "id": "premier-inn",
+      "patterns": ["PREMIER INN"],
+      "name": "Premier Inn",
+      "category": "Почивки"
+    },
+    {
+      "id": "travelodge",
+      "patterns": ["TRAVELODGE"],
+      "name": "Travelodge",
+      "category": "Почивки"
+    },
+    {
+      "id": "motel-one",
+      "patterns": ["MOTEL ONE"],
+      "name": "Motel One",
+      "category": "Почивки"
+    },
+    {
+      "id": "meininger",
+      "patterns": ["MEININGER"],
+      "name": "Meininger",
+      "category": "Почивки"
+    },
+    {
+      "id": "hostelworld",
+      "patterns": ["HOSTELWORLD"],
+      "name": "Hostelworld",
+      "category": "Почивки"
+    },
+    {
+      "id": "best-western",
+      "patterns": ["BEST WESTERN"],
+      "name": "Best Western",
+      "category": "Почивки"
+    }
+  ],
+  "transit": [
+    {
+      "id": "sncf",
+      "patterns": ["SNCF", "SNCF VOYAGEURS", "SNCF CONNECT"],
+      "name": "SNCF",
+      "category": "Почивки"
+    },
+    {
+      "id": "ratp",
+      "patterns": ["RATP"],
+      "name": "RATP",
+      "category": "Почивки"
+    },
+    {
+      "id": "deutsche-bahn",
+      "patterns": ["DEUTSCHE BAHN", "DB VERTRIEB"],
+      "name": "Deutsche Bahn",
+      "category": "Почивки"
+    },
+    {
+      "id": "obb",
+      "patterns": ["ÖBB", "OEBB", "OBB TICKET", "OBB PV"],
+      "name": "ÖBB",
+      "category": "Почивки"
+    },
+    {
+      "id": "trenitalia",
+      "patterns": ["TRENITALIA"],
+      "name": "Trenitalia",
+      "category": "Почивки"
+    },
+    {
+      "id": "italo",
+      "patterns": ["ITALO TRENO", "ITALO NTV"],
+      "name": "Italo",
+      "category": "Почивки"
+    },
+    {
+      "id": "renfe",
+      "patterns": ["RENFE"],
+      "name": "Renfe",
+      "category": "Почивки"
+    },
+    {
+      "id": "cfr",
+      "patterns": ["CFR CALATORI"],
+      "name": "CFR Călători",
+      "category": "Почивки"
+    },
+    {
+      "id": "ceske-drahy",
+      "patterns": ["CESKE DRAHY"],
+      "name": "České dráhy",
+      "category": "Почивки"
+    },
+    {
+      "id": "regiojet",
+      "patterns": ["REGIOJET", "REGIO JET"],
+      "name": "RegioJet",
+      "category": "Почивки"
+    },
+    {
+      "id": "eurostar",
+      "patterns": ["EUROSTAR"],
+      "name": "Eurostar",
+      "category": "Почивки"
+    },
+    {
+      "id": "ouigo",
+      "patterns": ["OUIGO"],
+      "name": "Ouigo",
+      "category": "Почивки"
+    },
+    {
+      "id": "trainline",
+      "patterns": ["TRAINLINE"],
+      "name": "Trainline",
+      "category": "Почивки"
+    },
+    {
+      "id": "national-express",
+      "patterns": ["NATIONAL EXPRESS"],
+      "name": "National Express",
+      "category": "Почивки"
+    },
+    {
+      "id": "arriva",
+      "patterns": ["ARRIVA"],
+      "name": "Arriva",
+      "category": "Почивки"
+    },
+    {
+      "id": "stagecoach",
+      "patterns": ["STAGECOACH"],
+      "name": "Stagecoach",
+      "category": "Почивки"
+    },
+    {
+      "id": "tfl",
+      "patterns": ["TFL TRAVEL", "TFL GOV", "TRANSPORT FOR LONDON"],
+      "name": "TfL (Лондон)",
+      "category": "Почивки"
+    },
+    {
+      "id": "wiener-linien",
+      "patterns": ["WIENER LINIEN"],
+      "name": "Wiener Linien",
+      "category": "Почивки"
+    }
+  ],
+  "airport": [
+    {
+      "id": "whsmith",
+      "patterns": ["WHSMITH", "WH SMITH", "W H SMITH"],
+      "name": "WHSmith",
+      "category": "Почивки"
+    },
+    {
+      "id": "relay",
+      "patterns": ["RELAY FRANCE", "RELAY F", "S RELAY"],
+      "name": "Relay",
+      "category": "Почивки"
+    },
+    {
+      "id": "dufry",
+      "patterns": ["DUFRY", "AVOLTA"],
+      "name": "Dufry / Avolta",
+      "category": "Почивки"
+    },
+    {
+      "id": "heinemann",
+      "patterns": ["GEBR HEINEMANN", "HEINEMANN DUTY"],
+      "name": "Heinemann Duty Free",
+      "category": "Почивки"
+    },
+    {
+      "id": "world-duty-free",
+      "patterns": ["WORLD DUTY FREE"],
+      "name": "World Duty Free",
+      "category": "Почивки"
+    },
+    {
+      "id": "lagardere",
+      "patterns": ["LAGARDERE TRAVEL"],
+      "name": "Lagardère Travel Retail",
+      "category": "Почивки"
+    }
+  ],
+  "rental": [
+    {
+      "id": "hertz",
+      "patterns": ["HERTZ"],
+      "name": "Hertz",
+      "category": "Почивки"
+    },
+    {
+      "id": "avis",
+      "patterns": ["AVIS RENT", "AVIS BUDGET", "AVIS CAR RENTAL"],
+      "name": "Avis",
+      "category": "Почивки"
+    },
+    {
+      "id": "sixt",
+      "patterns": ["SIXT"],
+      "name": "Sixt",
+      "category": "Почивки"
+    },
+    {
+      "id": "europcar",
+      "patterns": ["EUROPCAR"],
+      "name": "Europcar",
+      "category": "Почивки"
+    },
+    {
+      "id": "enterprise",
+      "patterns": ["ENTERPRISE RENT"],
+      "name": "Enterprise Rent-A-Car",
+      "category": "Почивки"
+    },
+    {
+      "id": "top-rent-a-car",
+      "patterns": ["TOP RENT A CAR", "TOPRENTACAR"],
+      "name": "Top Rent A Car",
+      "category": "Почивки"
+    },
+    {
+      "id": "rentalcars",
+      "patterns": ["RENTALCARS"],
+      "name": "Rentalcars.com",
+      "category": "Почивки"
+    }
+  ],
+  "tours": [
+    {
+      "id": "getyourguide",
+      "patterns": ["GETYOURGUIDE", "GET YOUR GUIDE"],
+      "name": "GetYourGuide",
+      "category": "Почивки"
+    },
+    {
+      "id": "viator",
+      "patterns": ["VIATOR"],
+      "name": "Viator",
+      "category": "Почивки"
+    },
+    {
+      "id": "tiqets",
+      "patterns": ["TIQETS"],
+      "name": "Tiqets",
+      "category": "Почивки"
+    },
+    {
+      "id": "klook",
+      "patterns": ["KLOOK"],
+      "name": "Klook",
+      "category": "Почивки"
+    }
+  ],
+  "foreignfood": [
+    {
+      "id": "tesco",
+      "patterns": ["TESCO", "ТЕСКО"],
+      "name": "Tesco",
+      "category": "Почивки"
+    },
+    {
+      "id": "monoprix",
+      "patterns": ["MONOPRIX"],
+      "name": "Monoprix",
+      "category": "Почивки"
+    },
+    {
+      "id": "carrefour",
+      "patterns": ["CARREFOUR"],
+      "name": "Carrefour",
+      "category": "Почивки"
+    },
+    {
+      "id": "franprix",
+      "patterns": ["FRANPRIX"],
+      "name": "Franprix",
+      "category": "Почивки"
+    },
+    {
+      "id": "petit-casino",
+      "patterns": ["PETIT CASINO", "CASINO SUPERMARCHE"],
+      "name": "Petit Casino",
+      "category": "Почивки"
+    },
+    {
+      "id": "auchan",
+      "patterns": ["AUCHAN"],
+      "name": "Auchan",
+      "category": "Почивки"
+    },
+    {
+      "id": "leclerc",
+      "patterns": ["E LECLERC"],
+      "name": "E.Leclerc",
+      "category": "Почивки"
+    },
+    {
+      "id": "intermarche",
+      "patterns": ["INTERMARCHE"],
+      "name": "Intermarché",
+      "category": "Почивки"
+    },
+    {
+      "id": "picard",
+      "patterns": ["PICARD SURGELES"],
+      "name": "Picard",
+      "category": "Почивки"
+    },
+    {
+      "id": "biocoop",
+      "patterns": ["BIOCOOP"],
+      "name": "Biocoop",
+      "category": "Почивки"
+    },
+    {
+      "id": "mercadona",
+      "patterns": ["MERCADONA"],
+      "name": "Mercadona",
+      "category": "Почивки"
+    },
+    {
+      "id": "pingo-doce",
+      "patterns": ["PINGO DOCE"],
+      "name": "Pingo Doce",
+      "category": "Почивки"
+    },
+    {
+      "id": "esselunga",
+      "patterns": ["ESSELUNGA"],
+      "name": "Esselunga",
+      "category": "Почивки"
+    },
+    {
+      "id": "conad",
+      "patterns": ["CONAD"],
+      "name": "Conad",
+      "category": "Почивки"
+    },
+    {
+      "id": "coop-italia",
+      "patterns": ["COOP ITALIA", "COOP PRONTO"],
+      "name": "Coop (Италия)",
+      "category": "Почивки"
+    },
+    {
+      "id": "co-op-uk",
+      "patterns": ["CO OP FOOD"],
+      "name": "Co-op (UK)",
+      "category": "Почивки"
+    },
+    {
+      "id": "albert-heijn",
+      "patterns": ["ALBERT HEIJN"],
+      "name": "Albert Heijn",
+      "category": "Почивки"
+    },
+    {
+      "id": "rewe",
+      "patterns": ["REWE", "REWE MARKT"],
+      "name": "Rewe",
+      "category": "Почивки"
+    },
+    {
+      "id": "edeka",
+      "patterns": ["EDEKA"],
+      "name": "Edeka",
+      "category": "Почивки"
+    },
+    {
+      "id": "aldi",
+      "patterns": ["ALDI", "ALDI SUD", "ALDI NORD"],
+      "name": "Aldi",
+      "category": "Почивки"
+    },
+    {
+      "id": "penny",
+      "patterns": ["PENNY MARKT", "PENNY MARKET"],
+      "name": "Penny",
+      "category": "Почивки"
+    },
+    {
+      "id": "spar",
+      "patterns": ["EUROSPAR", "INTERSPAR", "SPAR EXPRESS"],
+      "name": "Spar",
+      "category": "Почивки"
+    },
+    {
+      "id": "hofer",
+      "patterns": ["HOFER KG"],
+      "name": "Hofer",
+      "category": "Почивки"
+    },
+    {
+      "id": "sainsburys",
+      "patterns": ["SAINSBURY", "SAINSBURYS"],
+      "name": "Sainsbury's",
+      "category": "Почивки"
+    },
+    {
+      "id": "marks-spencer",
+      "patterns": ["MARKS SPENCER", "MARKS AND SPENCER"],
+      "name": "Marks & Spencer",
+      "category": "Почивки"
+    },
+    {
+      "id": "waitrose",
+      "patterns": ["WAITROSE"],
+      "name": "Waitrose",
+      "category": "Почивки"
+    },
+    {
+      "id": "mega-image",
+      "patterns": ["MEGA IMAGE", "MEGAIMAGE"],
+      "name": "Mega Image",
+      "category": "Почивки"
+    },
+    {
+      "id": "profi",
+      "patterns": ["PROFI ROM FOOD"],
+      "name": "Profi",
+      "category": "Почивки"
+    },
+    {
+      "id": "ab-vassilopoulos",
+      "patterns": ["AB VASSILOPOULOS", "AB VASILOPOULOS"],
+      "name": "AB Vassilopoulos",
+      "category": "Почивки"
+    },
+    {
+      "id": "sklavenitis",
+      "patterns": ["SKLAVENITIS"],
+      "name": "Sklavenitis",
+      "category": "Почивки"
+    },
+    {
+      "id": "migros",
+      "patterns": ["MIGROS"],
+      "name": "Migros",
+      "category": "Почивки"
+    },
+    {
+      "id": "bim",
+      "patterns": ["BIM BIRLESIK"],
+      "name": "BIM",
+      "category": "Почивки"
+    },
+    {
+      "id": "a101",
+      "patterns": ["A101 YENI"],
+      "name": "A101",
+      "category": "Почивки"
+    },
+    {
+      "id": "sok",
+      "patterns": ["SOK MARKETLER"],
+      "name": "ŞOK",
+      "category": "Почивки"
+    },
+    {
+      "id": "colruyt",
+      "patterns": ["COLRUYT"],
+      "name": "Colruyt",
+      "category": "Почивки"
+    },
+    {
+      "id": "delhaize",
+      "patterns": ["DELHAIZE"],
+      "name": "Delhaize",
+      "category": "Почивки"
+    }
+  ],
+  "gaming": [
+    {
+      "id": "steam",
+      "patterns": ["STEAMGAMES", "STEAM PURCHASE", "STEAM GAMES", "STEAMPOWERED"],
+      "name": "Steam",
+      "category": "Развлечения"
+    },
+    {
+      "id": "epic-games",
+      "patterns": ["EPIC GAMES", "EPICGAMES"],
+      "name": "Epic Games",
+      "category": "Развлечения"
+    },
+    {
+      "id": "gog",
+      "patterns": ["GOG COM"],
+      "name": "GOG",
+      "category": "Развлечения"
+    },
+    {
+      "id": "playstation",
+      "patterns": ["PLAYSTATION", "SONY INTERACTIVE"],
+      "name": "PlayStation",
+      "category": "Развлечения"
+    },
+    {
+      "id": "xbox",
+      "patterns": ["XBOX"],
+      "name": "Xbox",
+      "category": "Развлечения"
+    },
+    {
+      "id": "nintendo",
+      "patterns": ["NINTENDO"],
+      "name": "Nintendo",
+      "category": "Развлечения"
+    },
+    {
+      "id": "eneba",
+      "patterns": ["ENEBA"],
+      "name": "Eneba",
+      "category": "Развлечения"
+    },
+    {
+      "id": "g2a",
+      "patterns": ["G2A COM"],
+      "name": "G2A",
+      "category": "Развлечения"
+    },
+    {
+      "id": "kinguin",
+      "patterns": ["KINGUIN"],
+      "name": "Kinguin",
+      "category": "Развлечения"
+    },
+    {
+      "id": "humble-bundle",
+      "patterns": ["HUMBLE BUNDLE", "HUMBLEBUNDLE"],
+      "name": "Humble Bundle",
+      "category": "Развлечения"
+    },
+    {
+      "id": "ubisoft",
+      "patterns": ["UBISOFT"],
+      "name": "Ubisoft",
+      "category": "Развлечения"
+    },
+    {
+      "id": "riot-games",
+      "patterns": ["RIOT GAMES"],
+      "name": "Riot Games",
+      "category": "Развлечения"
+    },
+    {
+      "id": "roblox",
+      "patterns": ["ROBLOX"],
+      "name": "Roblox",
+      "category": "Развлечения"
+    },
+    {
+      "id": "xbox-game-pass",
+      "patterns": ["XBOX GAME PASS"],
+      "name": "Xbox Game Pass",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "geforce-now",
+      "patterns": ["NVIDIA", "NVIDIA COM", "GEFORCE NOW"],
+      "name": "NVIDIA GeForce NOW",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    }
+  ],
+  "software": [
+    {
+      "id": "google-cloud",
+      "patterns": ["GOOGLE CLOUD"],
+      "name": "Google Cloud",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "google-workspace",
+      "patterns": ["GOOGLE WORKSPACE", "GSUITE"],
+      "name": "Google Workspace",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "adobe",
+      "patterns": ["ADOBE SYSTEMS", "ADOBE CREATIVE", "ADOBE COM", "ADOBE ACROBAT"],
+      "name": "Adobe",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "canva",
+      "patterns": ["CANVA"],
+      "name": "Canva",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "figma",
+      "patterns": ["FIGMA"],
+      "name": "Figma",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "notion",
+      "patterns": ["NOTION LABS", "NOTION SO"],
+      "name": "Notion",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "dropbox",
+      "patterns": ["DROPBOX"],
+      "name": "Dropbox",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "1password",
+      "patterns": ["1PASSWORD"],
+      "name": "1Password",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "bitwarden",
+      "patterns": ["BITWARDEN"],
+      "name": "Bitwarden",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "proton",
+      "patterns": ["PROTON AG", "PROTON MAIL", "PROTONMAIL", "PROTON VPN", "PROTONVPN"],
+      "name": "Proton",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "mullvad",
+      "patterns": ["MULLVAD"],
+      "name": "Mullvad",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "nordvpn",
+      "patterns": ["NORDVPN", "NORDSEC"],
+      "name": "NordVPN",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "expressvpn",
+      "patterns": ["EXPRESSVPN", "EXPRESS VPN"],
+      "name": "ExpressVPN",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "openai",
+      "patterns": ["OPENAI", "CHATGPT"],
+      "name": "OpenAI (ChatGPT)",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "midjourney",
+      "patterns": ["MIDJOURNEY"],
+      "name": "Midjourney",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "perplexity",
+      "patterns": ["PERPLEXITY"],
+      "name": "Perplexity",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "cursor",
+      "patterns": ["CURSOR AI", "ANYSPHERE"],
+      "name": "Cursor",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "jetbrains",
+      "patterns": ["JETBRAINS"],
+      "name": "JetBrains",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "digitalocean",
+      "patterns": ["DIGITALOCEAN", "DIGITAL OCEAN"],
+      "name": "DigitalOcean",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "hetzner",
+      "patterns": ["HETZNER"],
+      "name": "Hetzner",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "aws",
+      "patterns": ["AMAZON WEB SERVICES", "AWS EMEA"],
+      "name": "Amazon Web Services",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "vercel",
+      "patterns": ["VERCEL"],
+      "name": "Vercel",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "netlify",
+      "patterns": ["NETLIFY"],
+      "name": "Netlify",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "namecheap",
+      "patterns": ["NAMECHEAP"],
+      "name": "Namecheap",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "godaddy",
+      "patterns": ["GODADDY", "GO DADDY"],
+      "name": "GoDaddy",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "ovhcloud",
+      "patterns": ["OVHCLOUD", "OVH SAS"],
+      "name": "OVHcloud",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "squarespace",
+      "patterns": ["SQUARESPACE"],
+      "name": "Squarespace",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "shopify",
+      "patterns": ["SHOPIFY"],
+      "name": "Shopify",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "mailchimp",
+      "patterns": ["MAILCHIMP"],
+      "name": "Mailchimp",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "atlassian",
+      "patterns": ["ATLASSIAN"],
+      "name": "Atlassian",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "zoom",
+      "patterns": ["ZOOM US"],
+      "name": "Zoom",
+      "category": "Абонаменти",
+      "canBeSubscription": true
+    },
+    {
+      "id": "grammarly",
+      "patterns": ["GRAMMARLY"],
+      "name": "Grammarly",
+      "category": "Абонаменти",
+      "canBeSubscription": true
     }
   ]
 }

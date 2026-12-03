@@ -3,7 +3,7 @@
  */
 
 import merchantsConfig from '../data/merchants.json'
-import type { MerchantDatabase, CustomMappings } from '../types'
+import type { Merchant, MerchantDatabase, CustomMappings } from '../types'
 import { cleanBusinessName } from '../utils/textNormalization'
 
 // Build merchant database from JSON config
@@ -13,6 +13,42 @@ export const merchantDatabase: MerchantDatabase = Object.values(merchantsConfig)
     acc[merchant.id] = merchant
     return acc
   }, {} as MerchantDatabase)
+
+const NON_ALPHANUMERIC_RUN = /[^\p{L}\p{N}]+/gu
+const LETTER_DIGIT_BOUNDARY = /(?<=\p{L})(?=\p{N})|(?<=\p{N})(?=\p{L})/gu
+
+/**
+ * Turns a merchant name or pattern into uppercase words separated by single spaces.
+ * Punctuation becomes a space and letters are split from digits, so `SPEEDY9581` and
+ * `SPEEDY-9581` give the same result. Works for Latin and Cyrillic.
+ */
+export function normalizeMerchantText(text: string): string {
+  return text
+    .toUpperCase()
+    .replace(NON_ALPHANUMERIC_RUN, ' ')
+    .replace(LETTER_DIGIT_BOUNDARY, ' ')
+    .trim()
+}
+
+interface CompiledPattern {
+  paddedPattern: string
+  merchant: Merchant
+}
+
+// Longest pattern first, so `AMREST KOFI` wins over `AMREST` whatever the JSON order is.
+const compiledPatterns: CompiledPattern[] = Object.values(merchantDatabase)
+  .flatMap((merchant) =>
+    merchant.patterns.map((pattern) => ({
+      normalizedPattern: normalizeMerchantText(pattern),
+      merchant
+    }))
+  )
+  .filter(({ normalizedPattern }) => normalizedPattern !== '')
+  .sort((a, b) => b.normalizedPattern.length - a.normalizedPattern.length)
+  .map(({ normalizedPattern, merchant }) => ({
+    paddedPattern: ` ${normalizedPattern} `,
+    merchant
+  }))
 
 /**
  * Get custom mappings from localStorage
@@ -52,7 +88,6 @@ export function getBusinessInfo(
     return { name: 'Без име', canBeSubscription: true }
   }
 
-  const lowercaseInput = oppositeSideName.toLowerCase()
   // First priority: Check exact custom mappings
   const customMappings = getCustomMappings()
   if (customMappings[oppositeSideName]) {
@@ -60,23 +95,11 @@ export function getBusinessInfo(
     return { name: customMappings[oppositeSideName], canBeSubscription: true }
   }
 
-  // Second priority: Check merchantDatabase with pattern matching
-  // Sort merchants by longest pattern first for better matching
-  const merchants = Object.values(merchantDatabase)
-
-  for (const merchant of merchants) {
-    for (const pattern of merchant.patterns) {
-      const lowercasePattern = pattern.toLowerCase()
-
-      // Check if the normalized pattern is in the normalized input
-      if (lowercaseInput.includes(lowercasePattern)) {
-        // Use merchant's canBeSubscription flag, default to false if not set
-        return {
-          name: merchant.name,
-          canBeSubscription: !!merchant.canBeSubscription
-        }
-      }
-    }
+  // Second priority: whole-word pattern match, longest pattern first
+  const paddedInput = ` ${normalizeMerchantText(oppositeSideName)} `
+  const match = compiledPatterns.find(({ paddedPattern }) => paddedInput.includes(paddedPattern))
+  if (match) {
+    return { name: match.merchant.name, canBeSubscription: !!match.merchant.canBeSubscription }
   }
 
   // If no mapping found, clean up the name and allow as subscription (unknown merchant)
