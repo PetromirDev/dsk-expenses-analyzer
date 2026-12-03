@@ -2,7 +2,7 @@ import { Edit2, Tag, ListChevronsDownUpIcon, ListChevronsUpDownIcon } from 'luci
 import { formatCurrency } from '../utils/xmlParser'
 import { isBusinessSpending, getItemName, getItemGroup } from '../helpers'
 import type { BusinessSpending, MonthlySpending } from '../types'
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 
 export interface DataTableProps {
   data: (MonthlySpending | BusinessSpending)[]
@@ -86,8 +86,8 @@ export function DataTable({
               const isExpanded = expandedBusiness === itemName
 
               return (
-                <>
-                  <tr key={itemName + itemGroup} className="hover:bg-gray-50 transition-colors">
+                <Fragment key={itemName + itemGroup}>
+                  <tr className="hover:bg-gray-50 transition-colors">
                     <td className="px-6 py-4">
                       {selectedView === 'business' && editingBusiness === itemName ? (
                         <input
@@ -197,7 +197,7 @@ export function DataTable({
                       </td>
                     </tr>
                   )}
-                </>
+                </Fragment>
               )
             })}
           </tbody>
