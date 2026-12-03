@@ -5,7 +5,7 @@ export async function readFileAsText(file: File): Promise<string> {
 }
 
 export function createFileInputHandler(
-  onSuccess: (text: string) => void,
+  onSuccess: (text: string, fileName: string) => void,
   onError: (error: unknown) => void
 ) {
   return async (event: ChangeEvent<HTMLInputElement>) => {
@@ -14,7 +14,7 @@ export function createFileInputHandler(
 
     try {
       const text = await readFileAsText(file)
-      onSuccess(text)
+      onSuccess(text, file.name)
     } catch (error) {
       onError(error)
     }

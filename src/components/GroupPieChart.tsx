@@ -1,18 +1,17 @@
 /**
- * Spending-by-group pie chart for the "По търговци" tab.
- * Each slice is a group; clicking a slice filters the table to that group
- * (clicking the active slice clears the filter). The "Останали" bucket,
+ * Spending-by-group pie chart.
+ * Each slice is a group; clicking a slice selects that group
+ * (clicking the active slice clears the selection). The "Останали" bucket,
  * which aggregates several small groups, is not clickable.
  */
 
 import { Pie, PieChart, Cell } from 'recharts'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart'
-import { aggregateByGroup, type GroupSlice } from '../helpers/groupHelpers'
-import type { BusinessSpending } from '../types'
+import { aggregateByGroup, type GroupAmount, type GroupSlice } from '../helpers/groupHelpers'
 
 interface GroupPieChartProps {
-  data: BusinessSpending[]
+  data: GroupAmount[]
   currency?: 'BGN' | 'EUR'
   selectedGroup: string
   onSelectGroup: (group: string) => void
@@ -85,9 +84,7 @@ export function GroupPieChart({
                           <span className="font-normal text-muted-foreground">
                             {currencySymbol}
                           </span>
-                          <span className="ml-1 font-normal text-muted-foreground">
-                            ({pct}%)
-                          </span>
+                          <span className="ml-1 font-normal text-muted-foreground">({pct}%)</span>
                         </div>
                       </>
                     )

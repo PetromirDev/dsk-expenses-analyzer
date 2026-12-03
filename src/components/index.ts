@@ -1,7 +1,6 @@
 export { Header } from './Header'
 export { InfoBanner } from './InfoBanner'
 export { UploadSection, type UploadSectionProps } from './UploadSection'
-export { SummaryCards, type SummaryCardsProps } from './SummaryCards'
 export { Controls, type ControlsProps } from './Controls'
 export { DataTable, type DataTableProps } from './DataTable'
 export { ActionButtons, type ActionButtonsProps } from './ActionButtons'

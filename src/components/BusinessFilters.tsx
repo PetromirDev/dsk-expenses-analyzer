@@ -3,9 +3,11 @@
  * Displays search and group filter for the business tab
  */
 
-import { Search, Filter, Plus } from 'lucide-react'
+import { Search, Filter, Plus, Calendar } from 'lucide-react'
 import { CountryDropdown } from './CountryDropdown'
 import type { CountryBreakdown } from '../helpers/countryHelpers'
+import type { MonthlySpending } from '../types'
+import { formatCurrency } from '../utils/xmlParser'
 
 interface BusinessFiltersProps {
   searchTerm: string
@@ -19,6 +21,9 @@ interface BusinessFiltersProps {
   countryOptions: CountryBreakdown[]
   selectedCountry: string
   onCountryChange: (code: string) => void
+  monthOptions: MonthlySpending[]
+  selectedMonth: string
+  onMonthChange: (monthYear: string) => void
 }
 
 export function BusinessFilters({
@@ -32,7 +37,10 @@ export function BusinessFilters({
   currency = 'BGN',
   countryOptions,
   selectedCountry,
-  onCountryChange
+  onCountryChange,
+  monthOptions,
+  selectedMonth,
+  onMonthChange
 }: BusinessFiltersProps) {
   return (
     <div className="flex flex-col gap-4 bg-white rounded-lg shadow p-3 sm:p-4 mb-6">
@@ -50,6 +58,26 @@ export function BusinessFilters({
             onChange={(e) => onSearchChange(e.target.value)}
             className="w-full pl-9 pr-4 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none"
           />
+        </div>
+
+        {/* Month Filter */}
+        <div className="relative min-w-0 sm:min-w-[200px]">
+          <Calendar
+            className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 pointer-events-none"
+            size={18}
+          />
+          <select
+            value={selectedMonth}
+            onChange={(e) => onMonthChange(e.target.value)}
+            className="w-full pl-9 pr-4 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none appearance-none bg-white cursor-pointer"
+          >
+            <option value="">Всички месеци</option>
+            {monthOptions.map((option) => (
+              <option key={option.month} value={option.month}>
+                {option.month} · {formatCurrency(option.amount, currency)}
+              </option>
+            ))}
+          </select>
         </div>
 
         {/* Country Filter */}

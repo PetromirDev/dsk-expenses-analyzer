@@ -12,6 +12,7 @@
 
 import { ISO3166CountriesMap } from '../data/countryCodes'
 import type { BusinessSpending } from '../types'
+import { filterBusinessTransactions } from './dataHelpers'
 
 // DSK still emits some legacy/alternative ISO codes. Map them to the canonical
 // code used in ISO3166CountriesMap so lookups and grouping stay consistent.
@@ -85,22 +86,8 @@ export function applyCountryFilter(
 ): BusinessSpending[] {
   if (!code) return businesses
 
-  const result: BusinessSpending[] = []
-
-  for (const business of businesses) {
-    const matching = business.transactions.filter((t) => {
-      const detected = detectCountryCode(t.oppositeSideName) || UNKNOWN_COUNTRY_CODE
-      return detected === code
-    })
-
-    if (matching.length === 0) continue
-
-    result.push({
-      ...business,
-      amount: matching.reduce((sum, t) => sum + t.amount, 0),
-      transactions: matching
-    })
-  }
-
-  return result.sort((a, b) => b.amount - a.amount)
+  return filterBusinessTransactions(
+    businesses,
+    (t) => (detectCountryCode(t.oppositeSideName) || UNKNOWN_COUNTRY_CODE) === code
+  )
 }

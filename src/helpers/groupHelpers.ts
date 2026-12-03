@@ -1,5 +1,8 @@
 import type { BusinessSpending } from '../types'
 
+/** Anything with a group and an amount, such as a business or a single purchase. */
+export type GroupAmount = Pick<BusinessSpending, 'group' | 'amount'>
+
 export interface GroupSlice {
   group: string
   amount: number
@@ -17,10 +20,7 @@ export const OTHER_SLICE_LABEL = 'Останали'
  * groups, the trailing (smallest) ones are bundled into a single
  * "Останали" slice so the chart stays readable.
  */
-export function aggregateByGroup(
-  data: BusinessSpending[],
-  maxSlices = 8
-): GroupSlice[] {
+export function aggregateByGroup(data: GroupAmount[], maxSlices = 8): GroupSlice[] {
   const totals = new Map<string, number>()
 
   for (const item of data) {

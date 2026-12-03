@@ -17,7 +17,7 @@ export function useXMLData() {
       setTransactions(result.transactions)
       setData(result)
       window.scrollTo({ top: 0, behavior: 'smooth' })
-      return { success: true }
+      return { success: true, result }
     } catch (error) {
       console.error('Error parsing XML:', error)
       return { success: false, error }

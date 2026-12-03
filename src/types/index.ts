@@ -73,6 +73,18 @@ export interface SettingsData {
   customGroups: string[]
   businessGroupMappings: BusinessGroupMappings
   exportDate: string
+  categoryBudgets?: CategoryBudgets
+  analysisSettings?: AnalysisSettings
+}
+
+/** Monthly budget per category group. */
+export interface CategoryBudgets {
+  [group: string]: number
+}
+
+export interface AnalysisSettings {
+  oneOffThreshold: number
+  smallPurchaseLimit: number
 }
 
 export interface MerchantDatabase {

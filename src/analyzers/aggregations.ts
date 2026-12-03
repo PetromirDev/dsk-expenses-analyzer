@@ -6,9 +6,18 @@
 import type { StandardTransaction } from '../types/banking'
 import type { MonthlySpending, BusinessSpending, Transaction } from '../types'
 
-const INTERNAL_TRANSFER_REASONS = ['МЕЖДУ МОИ СМЕТКИ', 'МЕЖДУ СВОИ СМЕТКИ']
+const INTERNAL_TRANSFER_REASONS = [
+  'ТРАНСФЕР МЕЖДУ СВОИ СМЕТКИ',
+  'ПРЕВОД МЕЖДУ МОИ СМЕТКИ',
+  'ПОГАСЯВАНЕ НА ЗАДЪЛЖЕНИЕ'
+]
 
-const isInternalTransfer = (t: StandardTransaction) => INTERNAL_TRANSFER_REASONS.includes(t.reason)
+/**
+ * True when money only moves between the user's own accounts, such as a credit card
+ * repayment, so it is neither spending nor income.
+ */
+export const isInternalTransfer = (t: StandardTransaction) =>
+  INTERNAL_TRANSFER_REASONS.includes(t.reason)
 
 /**
  * Aggregate transactions by month
@@ -16,10 +25,8 @@ const isInternalTransfer = (t: StandardTransaction) => INTERNAL_TRANSFER_REASONS
 export function aggregateByMonth(transactions: StandardTransaction[]): MonthlySpending[] {
   const monthlyData: Record<string, MonthlySpending> = {}
 
-  // Only process Debit transactions (spending), excluding internal transfers
-  const debitTransactions = transactions.filter(
-    (t) => t.movementType === 'Debit' && !isInternalTransfer(t)
-  )
+  // Only process Debit transactions (spending)
+  const debitTransactions = transactions.filter((t) => t.movementType === 'Debit')
 
   debitTransactions.forEach((t) => {
     const monthYear = t.monthYear
@@ -56,26 +63,24 @@ export function aggregateIncomeAndExpensesByMonth(transactions: StandardTransact
     { month: string; income: number; expenses: number; dateObj: Date }
   > = {}
 
-  transactions
-    .filter((t) => !isInternalTransfer(t))
-    .forEach((t) => {
-      const monthYear = t.monthYear
+  transactions.forEach((t) => {
+    const monthYear = t.monthYear
 
-      if (!monthlyData[monthYear]) {
-        monthlyData[monthYear] = {
-          month: monthYear,
-          income: 0,
-          expenses: 0,
-          dateObj: t.dateObj
-        }
+    if (!monthlyData[monthYear]) {
+      monthlyData[monthYear] = {
+        month: monthYear,
+        income: 0,
+        expenses: 0,
+        dateObj: t.dateObj
       }
+    }
 
-      if (t.movementType === 'Credit') {
-        monthlyData[monthYear].income += t.amount
-      } else if (t.movementType === 'Debit') {
-        monthlyData[monthYear].expenses += t.amount
-      }
-    })
+    if (t.movementType === 'Credit') {
+      monthlyData[monthYear].income += t.amount
+    } else if (t.movementType === 'Debit') {
+      monthlyData[monthYear].expenses += t.amount
+    }
+  })
 
   // Convert to array and sort by date (oldest first for charts)
   return Object.values(monthlyData).sort((a, b) => a.dateObj.getTime() - b.dateObj.getTime())
@@ -87,10 +92,8 @@ export function aggregateIncomeAndExpensesByMonth(transactions: StandardTransact
 export function aggregateByBusiness(transactions: StandardTransaction[]): BusinessSpending[] {
   const businessData: Record<string, BusinessSpending> = {}
 
-  // Only process Debit transactions (spending), excluding internal transfers
-  const debitTransactions = transactions.filter(
-    (t) => t.movementType === 'Debit' && !isInternalTransfer(t)
-  )
+  // Only process Debit transactions (spending)
+  const debitTransactions = transactions.filter((t) => t.movementType === 'Debit')
 
   debitTransactions.forEach((t) => {
     const businessName = t.businessName
@@ -129,15 +132,13 @@ export function calculateTotals(transactions: StandardTransaction[]): {
   let totalSpent = 0
   let totalIncome = 0
 
-  transactions
-    .filter((t) => !isInternalTransfer(t))
-    .forEach((t) => {
-      if (t.movementType === 'Debit') {
-        totalSpent += t.amount
-      } else if (t.movementType === 'Credit') {
-        totalIncome += t.amount
-      }
-    })
+  transactions.forEach((t) => {
+    if (t.movementType === 'Debit') {
+      totalSpent += t.amount
+    } else if (t.movementType === 'Credit') {
+      totalIncome += t.amount
+    }
+  })
 
   return {
     totalSpent,

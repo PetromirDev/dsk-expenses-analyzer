@@ -12,10 +12,17 @@ import type { BusinessGroupMappings, SettingsData, AnalysisResult, Transaction }
 import { bankRegistry } from '../adapters/bankRegistry'
 import { detectSubscriptions } from '../analyzers/subscriptions'
 import {
+  getCategoryBudgets,
+  getSavedAnalysisSettings,
+  saveAnalysisSettings,
+  saveCategoryBudgets
+} from '../services/budgets'
+import {
   aggregateByMonth,
   aggregateByBusiness,
   calculateTotals,
-  aggregateIncomeAndExpensesByMonth
+  aggregateIncomeAndExpensesByMonth,
+  isInternalTransfer
 } from '../analyzers/aggregations'
 import {
   getCustomMappings as getMerchantCustomMappings,
@@ -52,6 +59,8 @@ export const defaultGroups: string[] = [
   'Онлайн пазаруване',
   'Здраве',
   'Облекло',
+  'Данъци и такси',
+  'Реклама',
   'Други'
 ]
 
@@ -179,7 +188,9 @@ export function exportSettings(): SettingsData {
     exportDate: new Date().toISOString(),
     customBusinessMappings: getMerchantCustomMappings(),
     businessGroupMappings: getBusinessGroupMappings(),
-    customGroups: getCustomGroups()
+    customGroups: getCustomGroups(),
+    categoryBudgets: getCategoryBudgets(),
+    analysisSettings: getSavedAnalysisSettings()
   }
 }
 
@@ -208,6 +219,14 @@ export function importSettings(settingsData: SettingsData): boolean {
         'businessGroupMappings',
         JSON.stringify(settingsData.businessGroupMappings)
       )
+    }
+
+    if (settingsData.categoryBudgets) {
+      saveCategoryBudgets(settingsData.categoryBudgets)
+    }
+
+    if (settingsData.analysisSettings) {
+      saveAnalysisSettings(settingsData.analysisSettings)
     }
 
     return true
@@ -260,7 +279,7 @@ export async function analyzeXML(xmlContent: string): Promise<AnalysisResult> {
 
   // Parse XML using bank-specific adapter
   const standardTransactions = (await adapter.parseXML(xmlContent)).filter(
-    (t) => t.reason !== 'ТРАНСФЕР МЕЖДУ СВОИ СМЕТКИ' && t.reason !== 'ПРЕВОД МЕЖДУ МОИ СМЕТКИ'
+    (t) => !isInternalTransfer(t)
   )
 
   // Detect currency — throws if the file spans both pre- and post-euro periods
